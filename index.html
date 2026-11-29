@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0b">
+<title>Eurotrip 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Lexend:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0b0b0b; --cream:#f2eddf; --strip:#ece5d1; --tabbar:#f7f4ea; --line:#d9d1bb; --line-soft:#e6dfce;
+  --red:#c4262e; --gold:#7a5c2e; --gold-light:#d9b26f; --muted:#665f52; --green:#2f6b35; --warn-bg:#fbefd5; --warn-ink:#5e4300;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--black);font-family:'Figtree',system-ui,sans-serif;font-size:15px;line-height:1.4}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.display{font-family:'Lexend','Figtree',sans-serif}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+
+header.top{background:var(--black);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+header.top .eyebrow{color:var(--gold-light)}
+header.top h1{font-family:'Lexend',sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.btn-red{background:var(--red);color:#fff;border:0;border-radius:3px;min-height:44px;padding:0 18px;font-weight:600;cursor:pointer}
+.btn-red:hover{background:#a81f26}
+
+.navrow{display:flex;flex-wrap:wrap;align-items:center;gap:14px 16px;padding:22px 0 16px}
+.daynav{display:flex;align-items:center;gap:10px}
+.sq{width:44px;height:44px;flex:none;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:3px;cursor:pointer}
+.sq:hover{background:#faf8f1}
+.daytitle h2{font-family:'Lexend',sans-serif;font-weight:800;font-size:28px;line-height:1.1;letter-spacing:-.01em}
+.daytitle p{font-size:13px;color:var(--muted);margin-top:2px}
+.search{flex:1 1 220px;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--black);border-radius:3px;height:44px;padding:0 12px}
+.search input{border:0;outline:0;background:transparent;flex:1;min-width:0}
+.search input::placeholder{color:#7b7466}
+.seg{display:flex;border:1px solid var(--line);border-radius:3px;background:#fff;overflow:hidden}
+.seg button{border:0;background:transparent;padding:0 16px;min-height:44px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--black);color:#fff}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.card .v{font-family:'Lexend',sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.card .s{font-size:13px;color:var(--muted)}
+.card.dark{background:var(--black);border-color:var(--black);color:#fff}
+.card.dark .k{color:var(--gold-light)}
+.card.dark .s{color:#d8d3c6}
+.pill{align-self:flex-start;margin-top:6px;background:#fff;border:1px solid var(--gold);color:var(--gold);border-radius:99px;min-height:36px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer}
+
+.tabs{display:flex;overflow-x:auto;margin-top:18px;background:var(--tabbar);border:1px solid var(--line);border-bottom:0;scrollbar-width:thin}
+.tab{flex:none;min-width:130px;text-align:left;background:transparent;border:0;border-bottom:3px solid transparent;padding:12px 18px;cursor:pointer}
+.tab b{display:block;font-size:15px}
+.tab span{display:block;font-size:13px;color:var(--muted)}
+.tab[aria-selected="true"]{background:#fff;border-bottom-color:var(--red)}
+
+.panel{border:1px solid var(--line);background:#fff;margin-bottom:40px}
+.strip{background:var(--strip);padding:16px 20px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;border-bottom:1px solid var(--line)}
+.strip .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.strip .v{font-family:'Lexend',sans-serif;font-weight:700;font-size:24px;line-height:1.2}
+.strip .s{font-size:13px;color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;width:100%;scrollbar-width:thin}
+.chip{flex:none;width:52px;min-height:56px;border:1px solid var(--line);background:#fff;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer}
+.chip small{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chip b{font-family:'Lexend',sans-serif;font-size:18px}
+.chip[aria-pressed="true"]{background:var(--black);color:#fff;border-color:var(--black)}
+.chip[aria-pressed="true"] small{color:#d8d3c6}
+
+.drow{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px 20px;border-bottom:1px solid var(--line-soft);align-items:baseline}
+.drow .t{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);font-weight:600}
+.drow .x{font-weight:500}
+.drow .s{font-size:13px;color:var(--muted);margin-top:2px}
+.drow.h .t{color:var(--red)}
+.drow.h .x{font-weight:700}
+.warn{margin:0;padding:12px 20px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--line-soft)}
+.warn b{display:block}
+.warn span{font-size:13px}
+.stay{padding:14px 20px;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);background:var(--tabbar)}
+
+details.item{border-bottom:1px solid var(--line-soft)}
+details.item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;min-height:64px}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary:hover{background:#fbf9f2}
+.item-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line-soft);min-height:64px}
+.box{width:52px;height:56px;border:1px solid #cfc7b0;background:#fff;border-radius:3px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.box b{font-family:'Lexend',sans-serif;font-size:19px;line-height:1}
+.box small{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.item-title{font-weight:700}
+.item-sub{font-size:13px;color:var(--muted)}
+.item-right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;font-weight:600}
+.item-right .ph{color:var(--muted);font-weight:500;font-size:13px}
+.chipst{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px}
+.chipst.ok{background:#e1efe2;color:var(--green)}
+.chipst.no{background:#ece8dc;color:var(--muted)}
+.detail{padding:4px 20px 18px;background:#fbf9f2}
+.detail dl{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;font-size:14px}
+.detail dt{color:var(--muted)}
+.detail dd{margin:0;overflow-wrap:anywhere}
+
+.tl{padding:24px 20px 8px}
+.tlrow{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:14px}
+.tlrail{position:relative}
+.tlline{position:absolute;left:9px;width:2px;background:#c9bea8;top:0;bottom:0}
+.tlrow.first .tlline{top:12px}
+.tlrow.last .tlline{bottom:auto;height:12px}
+.tldot{position:absolute;left:2px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #fff}
+.tlrow.leg .tldot{left:5px;top:8px;width:10px;height:10px;background:#fff;border:2px solid var(--muted);box-shadow:none}
+.tlbody{padding-bottom:14px;min-width:0}
+.tlcity{border:1px solid var(--line);border-radius:3px;padding:14px 16px;background:#fff}
+.tlcity h3{font-family:'Lexend',sans-serif;font-weight:700;font-size:22px}
+.tlcity p{font-size:14px;color:var(--muted);margin-top:2px}
+.tlleg{padding:2px 0 8px;font-size:14px}
+.tag{display:inline-block;background:var(--black);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:3px;padding:2px 8px;margin-right:8px}
+.empty{padding:28px 20px;color:var(--muted)}
+footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
+
+/* ---- Edição e sincronização ---- */
+.hright{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.syncst{font-size:12px;color:#d8d3c6;display:inline-flex;align-items:center;gap:6px}
+.syncst::before{content:'';width:8px;height:8px;border-radius:50%;background:#8a8a8a;flex:none}
+.syncst[data-st="ok"]::before{background:#58b368}
+.syncst[data-st="busy"]::before{background:#e0b873}
+.syncst[data-st="off"]::before,.syncst[data-st="pend"]::before{background:#e5675f}
+.ed{background:none;border:0;border-bottom:1px dashed #b3a88f;padding:4px 0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;min-height:32px}
+.ed:hover{border-bottom-color:var(--black)}
+.ed svg{flex:none;color:var(--muted)}
+.ed .ph{color:var(--muted)}
+.ed.multi{display:flex;width:100%;white-space:pre-wrap;align-items:flex-start;justify-content:space-between}
+.item-right .ed{justify-content:flex-end;text-align:right}
+.edin{width:100%;font:inherit;padding:8px 10px;border:2px solid var(--black);border-radius:3px;background:#fff;color:var(--black)}
+.note{padding:16px 20px 20px;border-top:1px solid var(--line-soft)}
+.note .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+@media (max-width:560px){.note{padding-left:16px;padding-right:16px}}
+
+/* ---- Rota visual ---- */
+.route{background:#fff;border:1px solid var(--line);margin-top:22px;padding:16px 0 4px}
+.route-head{padding:0 20px 4px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.route-head h2{font-family:'Lexend',sans-serif;font-weight:700;font-size:18px}
+.route-head p{font-size:13px;color:var(--muted)}
+.route-scroll{overflow-x:auto;padding:14px 20px 44px;scrollbar-width:thin}
+.route-track{display:flex;align-items:flex-end;min-width:880px}
+.stop{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0 4px;outline:0}
+.balloon{position:relative;width:100%;min-height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:var(--c);border-radius:14px;padding:10px 8px;font-family:'Lexend',sans-serif;font-weight:700;font-size:14px;line-height:1.15;text-transform:uppercase;transition:transform .15s}
+.balloon::after{content:'';position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);border:10px solid transparent;border-top-color:var(--c);border-bottom:0}
+.balloon small{font-family:'Figtree',sans-serif;font-weight:600;font-size:12px;text-transform:none;margin-top:3px}
+.stop:hover .balloon,.stop:focus-visible .balloon{transform:translateY(-3px)}
+.stop:focus-visible .balloon{outline:3px solid var(--black);outline-offset:3px}
+.sdate{margin-top:20px;font-family:'Lexend',sans-serif;font-weight:700;font-size:15px;color:var(--c);white-space:nowrap}
+.stem{display:flex;flex-direction:column;align-items:center;margin:8px 0 -8px}
+.stem i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.stem b{width:3px;height:22px;background:var(--c)}
+.barwrap{position:relative;width:100%;height:44px;border-radius:12px;background:var(--c)}
+.bubble{position:absolute;left:50%;top:50%;width:60px;height:60px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;color:var(--c);display:grid;place-items:center;box-shadow:0 0 0 4px rgba(0,0,0,.06),0 3px 8px rgba(0,0,0,.18)}
+.link{flex:none;width:52px;height:44px;position:relative;display:flex;align-items:center;justify-content:center;outline:0}
+.link.edge{width:56px}
+.link::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:3px dashed #b3a88f;transform:translateY(-1.5px)}
+.link .ic{position:relative;width:40px;height:40px;border-radius:50%;background:var(--black);color:#fff;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 1px var(--black);transition:background .15s}
+.link:hover .ic,.link:focus-visible .ic{background:var(--red)}
+.link:focus-visible .ic{outline:3px solid var(--black);outline-offset:3px}
+.link .lab{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;text-align:center;line-height:1.3}
+.link .lab b{display:block;font-size:13px;color:var(--black)}
+.link .lab b.na{font-size:11px;font-weight:500;color:var(--muted);white-space:normal;width:60px}
+.route-total{width:100%;font-size:14px;margin-top:6px;padding-top:8px;border-top:1px solid var(--line-soft)}
+.route-total .k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.route-total b{font-family:'Lexend',sans-serif;font-size:17px}
+.route-total .sm{color:var(--muted);font-size:13px}
+.hint-touch{display:none}
+@media (hover:none){.hint-touch{display:inline}.hint-mouse{display:none}}
+.tip{position:fixed;z-index:50;display:none;max-height:calc(100vh - 16px);overflow:auto;width:max-content;max-width:min(300px,calc(100vw - 16px));background:var(--black);color:#fff;border-radius:6px;padding:12px 14px;font-size:13px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.tip h4{margin:0;font-family:'Lexend',sans-serif;font-size:15px;line-height:1.2}
+.tip .meta{color:#d8d3c6;margin-top:2px}
+.tip .k{margin-top:9px;color:var(--gold-light);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.tip .big{font-family:'Lexend',sans-serif;font-weight:700;font-size:17px;margin-top:2px}
+.tip .ph{color:#d8d3c6}
+.tip .tl{color:var(--gold-light)}
+
+@media (max-width:560px){
+  .daytitle h2{font-size:22px}
+  .drow{grid-template-columns:84px minmax(0,1fr);padding:12px 16px}
+  details.item summary,.item-row{grid-template-columns:52px minmax(0,1fr);padding:14px 16px}
+  .item-right{grid-column:2;align-items:flex-start;text-align:left}
+  .detail{padding:4px 16px 16px}
+  .detail dl{grid-template-columns:92px minmax(0,1fr)}
+  .strip,.warn,.stay{padding-left:16px;padding-right:16px}
+}
+
+.mrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line-soft);min-height:56px;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font:inherit;color:inherit;cursor:pointer}
+.mrow:hover{background:#fbf8ef}
+.mbox{width:24px;height:24px;border:2px solid var(--black);border-radius:4px;background:#fff;display:flex;align-items:center;justify-content:center;color:#fff}
+.mrow[aria-checked="true"] .mbox{background:var(--green);border-color:var(--green)}
+.mrow[aria-checked="true"] .mt{text-decoration:line-through;color:var(--muted)}
+.mt{font-weight:600}.ms{font-size:13px;color:var(--muted);margin-top:2px}
+.mcnt{font-size:12px;font-weight:700;color:var(--muted);margin-left:8px;letter-spacing:0;text-transform:none}
+.mdel{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;min-width:36px;min-height:36px;cursor:pointer;border-radius:3px}
+.mdel:hover{color:var(--red)}
+.madd{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;background:var(--tabbar);border-bottom:1px solid var(--line-soft)}
+.madd select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:#fff;min-height:44px}
+.madd input{flex:1 1 180px;min-width:0;min-height:44px}
+.madd .btn-red{min-height:44px}
+.mbar{height:6px;background:#d9d1bb;border-radius:99px;margin-top:10px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--green)}
+.hlink{color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.hst{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px 0}
+.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;font-weight:700;color:var(--black);cursor:pointer}
+.sw .swbox{width:24px;height:24px;border:2px solid var(--black);border-radius:4px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;line-height:1}
+.sw[aria-checked="true"]{border-color:var(--green);background:#e9f4ea}
+.sw[aria-checked="true"] .swbox{background:var(--green);border-color:var(--green)}
+.item-right .chipst{margin-top:4px;display:inline-block}
+
+.crow{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:6px 8px 6px 12px;border-bottom:1px solid var(--line-soft);min-height:60px}
+.crow .mt{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.crow[data-done="true"] .mt .ed{text-decoration:line-through;color:var(--muted)}
+.cadd{display:flex;gap:8px;flex-wrap:wrap;padding:14px 20px;background:var(--tabbar);border-bottom:1px solid var(--line-soft)}
+.cadd input{min-height:44px;min-width:0}
+.cadd #ccnome{flex:2 1 220px}.cadd #ccval{flex:1 1 120px}
+.cadd .btn-red{min-height:44px}
+@media(max-width:560px){.crow{grid-template-columns:44px minmax(0,1fr) 44px}.crow .cv{grid-column:2/3;grid-row:2}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Portugal + Espanha · 13/12 → 02/01</div>
+      <h1>Eurotrip 2026</h1>
+    </div>
+    <div class="hright"><span class="syncst" id="sync" role="status" aria-live="polite" data-st="busy">Sincronizando…</span><button class="btn-red" type="button" data-act="today">Hoje</button><button type="button" data-act="conectar" style="background:transparent;color:#d8d3c6;border:1px solid #6b665a;border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer">Conectar</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="route" aria-label="Rota da viagem">
+    <div class="route-head">
+      <h2>Rota da viagem</h2>
+      <p><span class="hint-mouse">Passe o cursor sobre as cidades e os deslocamentos.</span><span class="hint-touch">Toque nas cidades e nos deslocamentos.</span></p>
+    </div>
+    <div class="route-scroll"><div class="route-track" id="route"></div></div>
+  </section>
+  <div class="tip" id="tip" role="tooltip"></div>
+
+  <div class="navrow">
+    <div class="daynav">
+      <button class="sq" type="button" data-act="prev" aria-label="Dia anterior">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="daytitle">
+        <div class="eyebrow" id="dayLabel"></div>
+        <h2 id="dayTitle"></h2>
+        <p id="daySub"></p>
+      </div>
+      <button class="sq" type="button" data-act="next" aria-label="Próximo dia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar no roteiro…" aria-label="Buscar no roteiro" autocomplete="off">
+    </label>
+  </div>
+
+  <section class="cards" id="cards" aria-label="Resumo"></section>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Seções da viagem"></div>
+  <section class="panel" id="panel"></section>
+  <footer>Roteiro Eurotrip 2026 · horários com “~” são estimados. Dados dos bilhetes conforme as passagens anexadas.</footer>
+</main>
+
+<script>
+(function(){
+  var WK={Seg:'Segunda-feira',Ter:'Terça-feira',Qua:'Quarta-feira',Qui:'Quinta-feira',Sex:'Sexta-feira','Sáb':'Sábado',Dom:'Domingo'};
+  var MES={12:'dezembro',1:'janeiro'}, MON={12:'DEZ',1:'JAN'};
+  function r(t,x,s,f){return {t:t||'',x:x,s:s||'',f:f||''};}
+
+  /* ---------- DIA A DIA ---------- */
+  var D=[
+   [13,12,'Dom','Saída do Brasil',[
+    r('21h35','Voo Azul 4082 · Belo Horizonte-Confins (CNF) → Viracopos (VCP)','Chegada 22h50','h'),
+    r('22h50–03h10','Conexão em Viracopos (VCP)','Espera de cerca de 4h20'),
+    r('03h10','Voo Azul 8756 · Viracopos (VCP) → Lisboa (LIS)','Já em 14/12 · chegada 16h15','h'),
+    r('','Noite em voo e conexão','','s')]],
+   [14,12,'Seg','Lisboa',[
+    r('16h15','Chegada em Lisboa','Voo Azul 8756, vindo de Viracopos','h'),
+    r('16h15–17h45','Imigração + bagagens'),
+    r('~17h45','Aeroporto → hotel'),
+    r('~18h30','Check-in'),
+    r('','Noite leve em Lisboa','Praça do Comércio · Rua Augusta · Rossio · Chiado'),
+    r('~19h30','Jantar'),
+    r('','Pernoite: Lisboa','','s')]],
+   [15,12,'Ter','Lisboa → Porto',[
+    r('','Atenção: transporte mudou','O roteiro previa trem às 11h30; a passagem comprada é FlixBus às 10h00 em Lisboa Oriente (plataforma 39D). Rever horário de checkout e saída do hotel.','w'),
+    r('07h30–08h30','Café'),
+    r('','Checkout e saída para Lisboa Oriente','A definir · chegar à plataforma 39D 15 min antes (09h45)'),
+    r('10h00','Ônibus Lisboa (Oriente) → Porto (Campanhã)','FlixBus · Rota 1000 · plataforma 39D · lugares 14C e 14D · chegada 13h15','h'),
+    r('','Estação → hotel · check-in ou guardar malas','O roteiro previa check-in ~15h30'),
+    r('','Tarde/noite no Porto','Aliados · São Bento · Sé · Ribeira · Ponte D. Luís'),
+    r('~19h30','Jantar'),
+    r('','Ajustar hospedagem do Porto para 15 a 18/12.','','w'),
+    r('','Pernoite: Porto','','s')]],
+   [16,12,'Qua','Porto',[
+    r('08h00','Café'),
+    r('09h00','Saída'),
+    r('','Manhã','Estação São Bento · Sé do Porto · Centro histórico · Ribeira'),
+    r('13h00','Almoço'),
+    r('','Tarde','Palácio da Bolsa · Igreja de São Francisco · Ribeira · Ponte D. Luís'),
+    r('~17h00','Travessia para Gaia / Jardim do Morro'),
+    r('20h00','Jantar'),
+    r('','Pernoite: Porto','','s')]],
+   [17,12,'Qui','Porto + Gaia',[
+    r('08h30','Café'),
+    r('09h30','Saída'),
+    r('10h00–12h00','Gaia / cave de vinho do Porto'),
+    r('12h00–13h00','Marginal'),
+    r('13h00','Almoço'),
+    r('','Tarde','Clérigos · Livraria Lello · Centro · Palácio de Cristal · Foz, se o clima estiver bom'),
+    r('19h30','Jantar'),
+    r('À noite','Organizar malas'),
+    r('','Pernoite: Porto','','s')]],
+   [18,12,'Sex','Porto → Barcelona',[
+    r('','Atenção: voo mudou','O roteiro previa voo às 10h15; a passagem comprada (Ryanair FR4586) é às 18h25 → 21h10. O dia ganha manhã e tarde livres em Porto e a chegada em Barcelona é à noite.','w'),
+    r('','Manhã livre em Porto','Checkout e guardar malas, se preciso · horário a definir'),
+    r('','Hotel → Aeroporto Porto (OPO)','Sugestão: estar no aeroporto ~2h antes (≈16h25)'),
+    r('18h25','Voo FR4586 Ryanair · Porto (OPO) → Barcelona (BCN)','Chegada 21h10 · reserva T21HSF','h'),
+    r('','Atenção: sem bagagem de porão','A reserva inclui prioridade e 2 malas de cabine por pessoa; bagagem de porão não consta.','w'),
+    r('','Aeroporto → hotel · check-in','Chegada à noite'),
+    r('','Barcelona — noite 1/5','','s')]],
+   [19,12,'Sáb','Barcelona',[
+    r('08h00','Café'),
+    r('09h00','Sagrada Família','Visita 09h00–10h45','h'),
+    r('11h00–12h00','Hospital Sant Pau'),
+    r('12h15–13h30','Almoço'),
+    r('','Tarde Gaudí','Passeig de Gràcia · Casa Batlló ou La Pedrera · Bairro de Gràcia'),
+    r('20h00','Jantar'),
+    r('','Barcelona — noite 2/5','','s')]],
+   [20,12,'Dom','Barcelona',[
+    r('08h00','Café'),
+    r('~09h30','Parc Güell'),
+    r('11h30','Gràcia'),
+    r('13h00','Almoço'),
+    r('','Tarde','Montjuïc · MNAC / mirantes · Barceloneta / waterfront'),
+    r('~20h00','Jantar'),
+    r('','Barcelona — noite 3/5','','s')]],
+   [21,12,'Seg','Montserrat',[
+    r('07h00','Acordar'),
+    r('07h15–07h45','Café'),
+    r('08h00','Saída para Plaça Espanya'),
+    r('~08h36','Trem Barcelona Plaça Espanya → Monistrol de Montserrat','Chegada ~09h40','h'),
+    r('~09h48','Cremallera → Montserrat Monestir','Chegada ~10h08','h'),
+    r('10h15–11h30','Mosteiro + Basílica'),
+    r('11h30–12h15','Miradouros'),
+    r('~12h15','Almoço leve'),
+    r('~13h00','Escolania, se disponível'),
+    r('~14h00','Funicular Sant Joan'),
+    r('14h15–16h15','Trilhas e miradouros'),
+    r('~17h15','Descida'),
+    r('','Retorno para Barcelona','Chegada ~18h45/19h00'),
+    r('20h00','Jantar'),
+    r('','Barcelona — noite 4/5','','s')]],
+   [22,12,'Ter','Barcelona',[
+    r('08h30','Café'),
+    r('','Dia flexível para completar Barcelona','El Born · Gótico · Montjuïc · Compras · Lugares pendentes · Passeios sem correria'),
+    r('20h30','Jantar'),
+    r('À noite','Organizar malas'),
+    r('','Barcelona — noite 5/5','','s')]],
+   [23,12,'Qua','Barcelona → Madrid',[
+    r('07h45–08h30','Café'),
+    r('~09h45','Checkout'),
+    r('10h00','Hotel → Barcelona-Sants','Chegar 30 min antes do trem'),
+    r('11h17','Trem iryo 06022 · Barcelona-Sants → Madrid-Atocha','Chegada 14h42 · carruagem 4 · lugares 12C e 12D · localizador 478CZK','h'),
+    r('~15h00','Estação → hotel'),
+    r('~15h30','Check-in'),
+    r('','Primeira tarde em Madrid','Puerta del Sol · Plaza Mayor · Mercado de San Miguel · Gran Vía'),
+    r('20h30','Jantar'),
+    r('','Madrid — noite 1/4','','s')]],
+   [24,12,'Qui','Madrid · Véspera de Natal',[
+    r('07h45','Café'),
+    r('10h00','Palácio Real','','h'),
+    r('11h30','Catedral de Almudena'),
+    r('12h15','Plaza de Oriente'),
+    r('13h00','Almoço'),
+    r('','Tarde','Plaza Mayor · Centro histórico · Gran Vía · Iluminação de Natal'),
+    r('~18h30','Hotel'),
+    r('20h30/21h00','Jantar de Natal reservado','','h'),
+    r('','Madrid — noite 2/4','','s')]],
+   [25,12,'Sex','Madrid · Natal',[
+    r('09h00','Café tranquilo'),
+    r('11h00','Parque do Retiro'),
+    r('','Puerta de Alcalá','Foto'),
+    r('~13h30','Almoço reservado','','h'),
+    r('','Tarde leve','Plaza de España · Gran Vía · Centro · Cafés e passeio livre'),
+    r('~20h00','Jantar'),
+    r('','Madrid — noite 3/4','','s')]],
+   [26,12,'Sáb','Toledo',[
+    r('06h45','Acordar'),
+    r('07h00','Café'),
+    r('~07h30','Hotel → Atocha'),
+    r('~08h15','Trem Madrid-Atocha → Toledo','Chegada ~08h49','h'),
+    r('~09h15','Centro histórico'),
+    r('','Roteiro Toledo','Plaza de Zocodover · Catedral Primada · Bairro Judeu · Santa María la Blanca · San Juan de los Reyes · Alcázar (exterior) · Ruas medievais'),
+    r('~13h00','Almoço'),
+    r('~17h00','Mirador del Valle'),
+    r('~18h45','Trem Toledo → Madrid','Chegada ~19h19','h'),
+    r('~20h00','Jantar'),
+    r('','Madrid — noite 4/4','','s')]],
+   [27,12,'Dom','Madrid → Lisboa',[
+    r('08h00','Café'),
+    r('09h00','Checkout'),
+    r('','Deixar malas no hotel'),
+    r('10h00–12h30','Museu do Prado','','h'),
+    r('~14h00','Almoço'),
+    r('','Tarde livre em Madrid','Retiro · Gran Vía · Compras · Bairro Salamanca'),
+    r('19h00–20h30','Jantar'),
+    r('~21h00','Pegar malas'),
+    r('~21h30','Hotel → Estación Sur'),
+    r('~22h15','Chegada à rodoviária'),
+    r('23h45','Ônibus Madrid (Estación Sur) → Lisboa (Oriente)','Gipsyy · chegada 06h14 (28/12) · lugares 101 e 102 · plataforma 31D em Lisboa','h'),
+    r('','Pernoite no ônibus','','s')]],
+   [28,12,'Seg','Lisboa',[
+    r('06h14','Chegada a Lisboa Oriente','Plataforma 31D','h'),
+    r('~06h30','Estação → hotel'),
+    r('~07h00','Deixar malas'),
+    r('07h30','Café'),
+    r('','Manhã leve','Baixa · Chiado · Alfama'),
+    r('12h30','Almoço'),
+    r('~15h00','Check-in'),
+    r('15h00–17h00','Descanso'),
+    r('17h30','Passeio leve'),
+    r('20h00','Jantar'),
+    r('','Lisboa — noite 1/5','','s')]],
+   [29,12,'Ter','Sintra',[
+    r('06h45','Acordar'),
+    r('07h00','Café'),
+    r('07h40','Hotel → Rossio'),
+    r('~07h45/08h00','Trem Lisboa Rossio → Sintra','Chegada ~08h30/08h45','h'),
+    r('','Transporte para Pena'),
+    r('09h30','Palácio da Pena','Final da visita ~11h30','h'),
+    r('~12h00','Centro histórico'),
+    r('12h00–13h00','Almoço'),
+    r('13h30–15h45','Quinta da Regaleira','','h'),
+    r('16h00–17h00','Centro / doces / passeio'),
+    r('~17h30','Sintra → Lisboa','Chegada ~18h30'),
+    r('20h00','Jantar'),
+    r('','Lisboa — noite 2/5','','s')]],
+   [30,12,'Qua','Óbidos + Alcobaça + Nazaré',[
+    r('06h45','Acordar'),
+    r('07h00','Café'),
+    r('07h30–08h00','Retirada do carro'),
+    r('08h00','Lisboa → Óbidos','Chegada ~09h00','h'),
+    r('09h00–11h30','Óbidos'),
+    r('11h30','Óbidos → Alcobaça'),
+    r('~12h10–13h20','Mosteiro de Alcobaça'),
+    r('13h20','Alcobaça → Nazaré','Chegada ~13h45'),
+    r('13h45–14h45','Almoço'),
+    r('14h45–17h15','Nazaré','Sítio · Miradouros · Praia · Pôr do sol, se o clima colaborar'),
+    r('~17h30','Nazaré → Lisboa','Chegada ~19h15'),
+    r('19h30/20h00','Devolução do carro'),
+    r('~20h30','Jantar'),
+    r('','Se o dia apertar, Alcobaça é o ponto mais fácil de encurtar.','','w'),
+    r('','Lisboa — noite 3/5','','s')]],
+   [31,12,'Qui','Lisboa · Réveillon',[
+    r('08h30','Café'),
+    r('10h00–13h00','Belém','Mosteiro dos Jerónimos · Torre de Belém · Padrão dos Descobrimentos · Pastéis de Belém','h'),
+    r('13h30','Almoço'),
+    r('15h00','Hotel'),
+    r('15h00–18h00','Descanso'),
+    r('~20h00','Jantar'),
+    r('~22h00/22h30','Ir para a região do Réveillon'),
+    r('00h00','Ano Novo em Lisboa','','h'),
+    r('~01h00/01h30','Retorno ao hotel'),
+    r('','Lisboa — noite 4/5','','s')]],
+   [1,1,'Sex','Lisboa · Dia livre',[
+    r('','Atenção: voo de volta mudou','A passagem comprada é em 02/01 às 12h05 (o roteiro previa 01/01 às 09h20). Este dia fica livre em Lisboa e a hospedagem final passa a ter 5 noites (28/12 → 02/01).','w'),
+    r('','Dia livre em Lisboa','Atividades a definir'),
+    r('À noite','Organizar malas para o voo'),
+    r('','Lisboa — noite 5/5','','s')]],
+   [2,1,'Sáb','Retorno ao Brasil',[
+    r('','Checkout e saída para o aeroporto','Horário a definir · voo internacional às 12h05, chegar com boa antecedência'),
+    r('12h05','Voo euroAtlantic 8753 · Lisboa (LIS) → Viracopos (VCP)','Chegada 19h25','h'),
+    r('19h25–21h45','Conexão em Viracopos (VCP)'),
+    r('21h45','Voo Azul 4484 · Viracopos (VCP) → Belo Horizonte-Confins (CNF)','Chegada 22h55','h')]]
+  ];
+  D.forEach(function(d){
+    d.iso=(d[1]===1?'2027':'2026')+'-'+String(d[1]).padStart(2,'0')+'-'+String(d[0]).padStart(2,'0');
+    d.dd=String(d[0]).padStart(2,'0'); d.mm=String(d[1]).padStart(2,'0');
+  });
+
+  /* ---------- TRANSPORTE ---------- */
+  var L=[
+   {off:1,iso:'2026-12-13',mode:'Voo',route:'Belo Horizonte → Lisboa',sub:'Azul 4082 + 8756 · conexão em Viracopos',time:'21h35 → 16h15',bought:true,
+    f:[['Data','Domingo, 13/12'],['Saída','21h35 · Belo Horizonte-Confins (CNF)'],['Trecho 1','Voo 4082 · CNF 21h35 → VCP 22h50'],['Conexão','Viracopos (VCP) · espera até 03h10'],['Trecho 2','Voo 8756 · VCP 03h10 → LIS 16h15 (14/12)'],['Chegada','14/12 · 16h15 · Lisboa (LIS)'],['Companhia','Azul'],['Valor','[a informar]']]},
+   {iso:'2026-12-15',mode:'Ônibus',route:'Lisboa → Porto',sub:'FlixBus · Rota 1000 · plataforma 39D',time:'10h00 → 13h15',bought:true,
+    seats:{c:'14C',j:'14D'},
+    f:[['Data','Terça, 15/12'],['Saída','10h00 · Lisboa (Oriente), plataforma 39D'],['Endereço','Av. Dom João II, 1990-233 Lisboa'],['Chegada','13h15 · Porto (TIC – Campanhã)'],['Endereço','R. de Bonjóia, 691, 4300 Porto'],['Reserva','340 978 6954'],['Bagagem','2 mochilas pequenas (7 kg) · 2 de porão (20 kg)'],['Valor','EUR 11,97 (2 passageiros)'],['Atenção','Chegar 15 min antes']]},
+   {iso:'2026-12-18',mode:'Voo',route:'Porto → Barcelona',sub:'Ryanair FR4586 · OPO → BCN',time:'18h25 → 21h10',bought:true,
+    seats:{c:'[não informado]',j:'[não informado]'},
+    f:[['Data','Sexta, 18/12'],['Saída','18h25 · Porto (OPO)'],['Chegada','21h10 · Barcelona El Prat (BCN)'],['Reserva','T21HSF · confirmado'],['Bagagem','Prioridade + 2 malas de cabine por pessoa · porão não consta'],['Valor','EUR 96,43 (R$ 626,97) · 2 passageiros']]},
+   {off:1,iso:'2026-12-21',mode:'Trem',route:'Barcelona → Monistrol de Montserrat',sub:'Saída de Plaça Espanya',time:'~08h36 → ~09h40',bought:false,
+    f:[['Data','Segunda, 21/12'],['Saída','~08h36 · Barcelona Plaça Espanya'],['Chegada','~09h40 · Monistrol de Montserrat'],['Bilhete','[a anexar]']]},
+   {off:1,iso:'2026-12-21',mode:'Cremallera',route:'Monistrol → Montserrat Monestir',sub:'Trem de cremalheira',time:'~09h48 → ~10h08',bought:false,
+    f:[['Data','Segunda, 21/12'],['Saída','~09h48 · Monistrol de Montserrat'],['Chegada','~10h08 · Montserrat Monestir'],['Bilhete','[a anexar]']]},
+   {off:1,iso:'2026-12-21',mode:'Trem',route:'Montserrat → Barcelona',sub:'Retorno após a descida',time:'~17h15 → ~18h45',bought:false,
+    f:[['Data','Segunda, 21/12'],['Saída','~17h15 (descida)'],['Chegada','~18h45/19h00 · Barcelona'],['Bilhete','[a anexar]']]},
+   {iso:'2026-12-23',mode:'Trem',route:'Barcelona → Madrid',sub:'iryo 06022 · Sants → Atocha',time:'11h17 → 14h42',bought:true,
+    seats:{c:'carruagem 4 · 12D',j:'carruagem 4 · 12C'},
+    f:[['Data','Quarta, 23/12'],['Saída','11h17 · Barcelona-Sants'],['Chegada','14h42 · Madrid-Puerta de Atocha'],['Localizador','478CZK'],['Valor','EUR 101,58 (46,29 + 55,29 · inclui pastries para 2: 9,00)'],['Atenção','Chegar 30 min antes · embarque fecha 2 min antes da partida']]},
+   {off:1,iso:'2026-12-26',mode:'Trem',route:'Madrid → Toledo',sub:'Saída de Atocha',time:'~08h15 → ~08h49',bought:false,
+    f:[['Data','Sábado, 26/12'],['Saída','~08h15 · Madrid-Atocha'],['Chegada','~08h49 · Toledo'],['Bilhete','[a anexar]']]},
+   {off:1,iso:'2026-12-26',mode:'Trem',route:'Toledo → Madrid',sub:'Retorno',time:'~18h45 → ~19h19',bought:false,
+    f:[['Data','Sábado, 26/12'],['Saída','~18h45 · Toledo'],['Chegada','~19h19 · Madrid'],['Bilhete','[a anexar]']]},
+   {iso:'2026-12-27',mode:'Ônibus',route:'Madrid → Lisboa',sub:'Gipsyy · Estación Sur → Oriente',time:'23h45 → 06h14',bought:true,
+    seats:{c:'102',j:'101'},
+    f:[['Data','Domingo, 27/12 (chega 28/12)'],['Saída','23h45 · Madrid (Estación Sur)'],['Endereço','C. de Méndez Álvaro, 28045 Madrid'],['Chegada','06h14 · Lisboa (Oriente), plataforma 31D'],['Valor','[a informar]'],['Contato','hello@gipsyy.com · +351 913 568 693'],['Atenção','Chegar à rodoviária ~22h15']]},
+   {off:1,iso:'2026-12-29',mode:'Trem',route:'Lisboa → Sintra',sub:'Saída de Rossio',time:'~07h45 → ~08h30',bought:false,
+    f:[['Data','Terça, 29/12'],['Saída','~07h45/08h00 · Lisboa Rossio'],['Chegada','~08h30/08h45 · Sintra'],['Bilhete','[a anexar]']]},
+   {off:1,iso:'2026-12-29',mode:'Trem',route:'Sintra → Lisboa',sub:'Retorno',time:'~17h30 → ~18h30',bought:false,
+    f:[['Data','Terça, 29/12'],['Saída','~17h30 · Sintra'],['Chegada','~18h30 · Lisboa'],['Bilhete','[a anexar]']]},
+   {off:1,iso:'2026-12-30',mode:'Carro',route:'Lisboa → Óbidos → Alcobaça → Nazaré → Lisboa',sub:'Carro alugado · dia inteiro',time:'08h00 → ~19h30',bought:false,
+    f:[['Data','Quarta, 30/12'],['Retirada','07h30–08h00'],['Devolução','19h30/20h00'],['Locadora','[a anexar]'],['Reserva','[código]']]},
+   {off:1,iso:'2027-01-02',mode:'Voo',route:'Lisboa → Belo Horizonte',sub:'euroAtlantic 8753 + Azul 4484 · conexão em Viracopos',time:'12h05 → 22h55',bought:true,
+    f:[['Data','Sábado, 02/01/2027'],['Saída','12h05 · Lisboa (LIS)'],['Trecho 1','Voo 8753 (euroAtlantic) · LIS 12h05 → VCP 19h25'],['Conexão','Viracopos (VCP) · espera até 21h45'],['Trecho 2','Voo 4484 (Azul) · VCP 21h45 → CNF 22h55'],['Chegada','22h55 · Belo Horizonte-Confins (CNF)'],['Valor','[a informar]']]}
+  ];
+  L.forEach(function(l){var p=l.iso.split('-');l.dd=p[2];l.mon=MON[parseInt(p[1],10)];
+    var has=false,at=l.f.length;
+    l.f.forEach(function(x,i){if(x[0]==='Valor')has=true;if(x[0]==='Atenção'&&at===l.f.length)at=i;});
+    if(!has)l.f.splice(at,0,['Valor','[a informar]']);});
+  function money(n){return n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+  /* ---------- HOTÉIS ---------- */
+  var COM=[['Hotel','[nome do hotel]'],['Endereço','[rua, nº, CEP]'],['Reserva','[código]'],['Pagamento','[pago / a pagar]']];
+  function hd(hi,k,def){var d=H[hi].d;return d&&d[k]!=null?d[k]:def;}
+  var H=[
+   {city:'Lisboa · inicial',dd:'14',mon:'DEZ',n:1,range:'14/12 → 15/12',d:{'Hotel':'Quarto · Lisboa (Airbnb · anfitrião Roger)','Valor':'R$ 284,95','Reservado':'sim','Pago':'sim','Endereço':'Rua José Campas, 2, 1º FRT, 1800-046 Lisboa, Portugal'},f:[['Check-in','14/12 · a partir das 15h00'],['Check-out','15/12 · até 11h00 (ônibus às 10h00)']]},
+   {city:'Porto',dd:'15',mon:'DEZ',n:3,range:'15/12 → 18/12',d:{'Hotel':'Quarto em Porto (Airbnb)','Endereço':'Rua dos Arcos, 10, Moradita, Porto, 4250-225, Portugal','Reserva':'HMTAWDYSEP','Link':'https://www.airbnb.com.br/trips/v1/1823173600387143948/ro/RESERVATION2_CHECKIN/HMTAWDYSEP','Valor':'R$ 759,94','Reservado':'sim','Pago':'sim'},f:[['Check-in','15/12 · após chegada às 13h15 (roteiro previa ~15h30)'],['Como chegar','Do aeroporto: ônibus 3M ou 602 até Carvalhido e 5 min a pé. Metrô mais próximo: Casa da Música, 10 min a pé.'],['Check-out','18/12 · a definir (voo às 18h25)']]},
+   {city:'Barcelona',dd:'18',mon:'DEZ',n:5,range:'18/12 → 23/12',d:{'Hotel':'Quarto em Barcelona (Airbnb)','Link':'https://www.airbnb.com.br/rooms/1793567314348921865?adults=2&check_in=2026-12-18&check_out=2026-12-23','Valor':'R$ 1.985,25','Reservado':'sim','Pago':'sim'},f:[['Check-in','18/12 · à noite (voo chega 21h10)'],['Check-out','23/12 · ~09h45']]},
+   {city:'Madrid',dd:'23',mon:'DEZ',n:4,range:'23/12 → 27/12',d:{'Hotel':'Casa de hóspedes em Madri (Airbnb)','Link':'https://www.airbnb.com.br/rooms/1749955977886134546','Valor':'R$ 1.865,60','Reservado':'sim','Pago':'sim'},f:[['Check-in','23/12 · ~15h30 (trem chega 14h42)'],['Check-out','27/12 · 09h00 · malas ficam no hotel até ~21h00']]},
+   {city:'Lisboa · final',dd:'28',mon:'DEZ',n:5,range:'28/12 → 02/01',d:{'Hotel':'Atlantic House by Homing (Booking)','Link':'https://www.booking.com/hotel/pt/atlantic-house-by-homing.pt-br.html?checkin=2026-12-28&checkout=2027-01-02&group_adults=2','Valor':'R$ 1.761,00','Reservado':'sim','Pago':'sim'},f:[['Malas','28/12 · deixar ~07h00 (ônibus chega 06h14)'],['Check-in','28/12 · ~15h00'],['Check-out','02/01 · a definir (voo às 12h05)']]}
+  ];
+
+  /* ---------- CIDADES ---------- */
+  var C=[
+   {n:'Lisboa',dd:'14',mon:'DEZ',sub:'14–15/12 e 28/12–02/01 · Belém, Alfama, Réveillon · Sintra, Óbidos, Alcobaça e Nazaré',r:'6 noites'},
+   {n:'Porto',dd:'15',mon:'DEZ',sub:'Ribeira, Livraria Lello, cave em Gaia, Palácio da Bolsa',r:'3 noites'},
+   {n:'Barcelona',dd:'18',mon:'DEZ',sub:'Sagrada Família, Parc Güell, Casa Batlló / La Pedrera · Montserrat (21/12)',r:'5 noites'},
+   {n:'Madrid',dd:'23',mon:'DEZ',sub:'Palácio Real, Museu do Prado, Retiro · Toledo (26/12)',r:'4 noites'}
+  ];
+
+  /* ---------- LINHA DO TEMPO ---------- */
+  var TL=[
+   {k:'leg',tag:'Voo',route:'Belo Horizonte → Lisboa',when:'13/12 · 21h35 → 14/12 · 16h15 (conexão em Viracopos)'},
+   {k:'city',n:'Lisboa',c:'Portugal',d:'14/12 → 15/12 · 1 noite'},
+   {k:'leg',tag:'Ônibus',route:'Lisboa → Porto',when:'15/12 · 10h00 → 13h15'},
+   {k:'city',n:'Porto',c:'Portugal · Gaia em 17/12',d:'15/12 → 18/12 · 3 noites'},
+   {k:'leg',tag:'Voo',route:'Porto → Barcelona',when:'18/12 · 18h25 → 21h10'},
+   {k:'city',n:'Barcelona',c:'Espanha · Montserrat em 21/12',d:'18/12 → 23/12 · 5 noites'},
+   {k:'leg',tag:'Trem',route:'Barcelona → Madrid',when:'23/12 · 11h17 → 14h42'},
+   {k:'city',n:'Madrid',c:'Espanha · Toledo em 26/12',d:'23/12 → 27/12 · 4 noites'},
+   {k:'leg',tag:'Ônibus',route:'Madrid → Lisboa',when:'27/12 · 23h45 → 06h14 (noite no ônibus)'},
+   {k:'city',n:'Lisboa',c:'Portugal · Sintra 29/12 · Óbidos, Alcobaça e Nazaré 30/12 · Réveillon 31/12',d:'28/12 → 02/01 · 5 noites'},
+   {k:'leg',tag:'Voo',route:'Lisboa → Belo Horizonte',when:'02/01 · 12h05 → 22h55 (conexão em Viracopos)'}
+  ];
+
+  /* ---------- ESTADO ---------- */
+  function todayIso(){var t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+  function dayForToday(){var t=todayIso();for(var i=0;i<D.length;i++){if(D[i].iso===t)return i;}return 0;}
+  var S={tab:'dia',day:dayForToday(),person:'todos',q:''};
+  try{var sv=JSON.parse(localStorage.getItem('eurotrip')||'null');
+    if(sv){if(['dia','hotel','val'].indexOf(sv.tab)>-1)S.tab=sv.tab;       if(typeof sv.day==='number'&&sv.day>=0&&sv.day<D.length&&todayIso()<D[0].iso)S.day=sv.day;}
+  }catch(e){}
+  function save(){try{localStorage.setItem('eurotrip',JSON.stringify({tab:S.tab,day:S.day,person:S.person}));}catch(e){}}
+
+  var $=function(id){return document.getElementById(id);};
+  function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function seatTxt(l){
+    if(!l.seats)return null;
+    if(S.person==='carol')return l.seats.c;
+    if(S.person==='jader')return l.seats.j;
+    return 'Carol '+l.seats.c+' · Jader '+l.seats.j;
+  }
+  function detailHtml(fields){
+    return '<div class="detail"><dl>'+fields.map(function(f){if(f[0]==='Link'&&f[2]){var u=String(f[1]||''),ok=/^https?:\/\//i.test(u);return '<dt>Link</dt><dd>'+(ok?'<a class="hlink" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+(/airbnb\./i.test(u)?'Abrir no Airbnb':'Abrir no Booking')+' ↗</a> ':'')+(ok?'<button type="button" class="ed" data-edit="'+esc(f[2])+'" data-cur="'+esc(u)+'" data-ph="https://" aria-label="Editar link"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>':edHtml(f[2],u,false,'Colar link'))+'</dd>';}
+      return '<dt>'+esc(f[0])+'</dt><dd>'+(f[2]?edHtml(f[2],f[1]):esc(f[1]))+'</dd>';}).join('')+'</dl></div>';
+  }
+  function box(dd,mon){return '<div class="box" aria-hidden="true"><b>'+dd+'</b><small>'+mon+'</small></div>';}
+
+  /* ---------- SINCRONIZAÇÃO E EDIÇÃO ---------- */
+  /* Endereço do Apps Script (termina em /exec). Cole aqui UMA vez, entre as aspas, para todos os aparelhos já abrirem conectados. */
+  var PLANILHA_URL='';
+  var API_NETLIFY='/.netlify/functions/state';
+  function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function okUrl(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(String(u||'').trim());}
+  try{var qu=new URLSearchParams(location.search).get('u');if(qu&&okUrl(qu)){lsSet('eurotrip-url',qu.trim());history.replaceState(null,'',location.pathname);}}catch(e){}
+  function apiUrl(){var u=lsGet('eurotrip-url','');return okUrl(u)?u:(okUrl(PLANILHA_URL)?PLANILHA_URL:API_NETLIFY);}
+  function modoPlanilha(){return apiUrl()!==API_NETLIFY;}
+  var F=lsGet('eurotrip-fields',{}), PEND=lsGet('eurotrip-pending',{});
+  var SYNCTXT={ok:'Sincronizado',busy:'Sincronizando…',off:'Offline · salvo só neste aparelho',pend:'Alterações pendentes'};
+  function setSync(st){var el=$('sync');if(el){el.setAttribute('data-st',st);el.textContent=SYNCTXT[st];}}
+  function getv(key,def){return Object.prototype.hasOwnProperty.call(F,key)?F[key]:def;}
+  function editing(){var a=document.activeElement;return !!(a&&a.classList&&a.classList.contains('edin'));}
+
+  function pull(){
+    var u=apiUrl();return fetch(modoPlanilha()?u+'?acao=ler&_='+Date.now():u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+      var rf=d.fields||{}, nf={};
+      Object.keys(rf).forEach(function(k){nf[k]=rf[k].v;});
+      Object.keys(PEND).forEach(function(k){if(PEND[k]==='')delete nf[k];else nf[k]=PEND[k];});
+      var changed=JSON.stringify(nf)!==JSON.stringify(F);
+      F=nf;lsSet('eurotrip-fields',F);
+      setSync(Object.keys(PEND).length?'pend':'ok');
+      if(changed&&!editing())renderAll();
+    }).catch(function(){setSync('off');});
+  }
+  function push(key,value){
+    var h={'content-type':'application/json'},pin=lsGet('eurotrip-pin','');
+    if(pin)h['x-edit-pin']=pin;
+    if(modoPlanilha()){
+      return fetch(apiUrl(),{method:'POST',headers:{'content-type':'text/plain;charset=utf-8'},body:JSON.stringify({acao:'gravar',key:key,value:value,pin:pin})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){
+        if(d&&d.erro==='pin'){var e=new Error('pin');e.pin=true;throw e;}
+        if(!d||!d.ok)throw new Error('gravar');
+        if(PEND[key]===value){delete PEND[key];lsSet('eurotrip-pending',PEND);}
+      });
+    }
+    return fetch(API_NETLIFY,{method:'POST',headers:h,body:JSON.stringify({key:key,value:value})}).then(function(r){
+      if(r.status===401){var e=new Error('pin');e.pin=true;throw e;}
+      if(!r.ok)throw new Error(r.status);
+      if(PEND[key]===value){delete PEND[key];lsSet('eurotrip-pending',PEND);}
+    });
+  }
+  function flush(){
+    var keys=Object.keys(PEND);
+    if(!keys.length)return Promise.resolve();
+    setSync('busy');
+    return keys.reduce(function(p,k){return p.then(function(){return push(k,PEND[k]);});},Promise.resolve()).catch(function(e){
+      if(e&&e.pin){
+        var np=window.prompt(lsGet('eurotrip-pin','')?'Senha incorreta. Digite a senha de edição novamente:':'Senha de edição do site:');
+        if(np){lsSet('eurotrip-pin',np);return flush();}
+        setSync('pend');return;
+      }
+      setSync('off');
+    });
+  }
+  function sync(){return flush().then(pull);}
+  function saveField(key,value){
+    value=String(value).trim();
+    if(value==='')delete F[key];else F[key]=value;
+    lsSet('eurotrip-fields',F);PEND[key]=value;lsSet('eurotrip-pending',PEND);
+    renderAll();sync();
+  }
+  function edHtml(key,val,multi,ph){
+    val=val==null?'':String(val);
+    var isPh=!val||val.charAt(0)==='[';
+    var txt=!val?'<span class="ph">'+esc(ph||'Toque para preencher')+'</span>':(isPh?'<span class="ph">'+esc(val)+'</span>':esc(val));
+    return '<button type="button" class="ed'+(multi?' multi':'')+'" data-edit="'+esc(key)+'" data-cur="'+esc(val)+'"'+(multi?' data-multi="1"':'')+' data-ph="'+esc(ph||'')+'" aria-label="Editar">'+txt+'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>';
+  }
+  function startEdit(btn){
+    var key=btn.getAttribute('data-edit'),cur=btn.getAttribute('data-cur')||'',multi=btn.hasAttribute('data-multi');
+    var inp=document.createElement(multi?'textarea':'input');
+    inp.className='edin';inp.value=cur;
+    if(multi)inp.rows=4;else inp.type='text';
+    inp.placeholder=btn.getAttribute('data-ph')||'';
+    inp.setAttribute('aria-label','Editar campo');
+    var done=false;
+    function commit(ok){if(done)return;done=true;if(ok&&inp.value!==cur)saveField(key,inp.value);else renderPanel();}
+    inp.addEventListener('blur',function(){commit(true);});
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){commit(false);}
+      else if(e.key==='Enter'&&!multi){e.preventDefault();inp.blur();}
+    });
+    btn.parentNode.replaceChild(inp,btn);
+    inp.focus();if(inp.select)inp.select();
+  }
+
+  /* valores */
+  function parseAmt(s){
+    var m=/(R\$|BRL|€|EUR)?\s*(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+,\d{1,2}|\d+\.\d{1,2}|\d+)/.exec(String(s));
+    if(!m)return null;
+    var n=m[2],v;
+    if(n.indexOf(',')>-1)v=parseFloat(n.replace(/\./g,'').replace(',','.'));
+    else if(/^\d+\.\d{1,2}$/.test(n))v=parseFloat(n);
+    else v=parseFloat(n.replace(/\./g,''));
+    if(isNaN(v))return null;
+    return {v:v,cur:(m[1]==='R$'||m[1]==='BRL')?'BRL':'EUR'};
+  }
+  function legVal(i){var d='[a informar]';L[i].f.forEach(function(x){if(x[0]==='Valor')d=x[1];});return getv('val:leg:'+i,d);}
+  function hotVal(i){return getv('val:hotel:'+i,hd(i,'Valor','[a informar]'));}
+  function totals(kind){
+    var t={EUR:0,BRL:0},c=0,n=0;
+    L.forEach(function(l,i){if(l.off)return;var a=parseAmt(legVal(i));n++;if(a){t[a.cur]+=a.v;c++;}});
+    if(kind!=='leg')H.forEach(function(h,i){var a=parseAmt(hotVal(i));n++;if(a){t[a.cur]+=a.v;c++;}});
+    return {eur:t.EUR,brl:t.BRL,count:c,total:n};
+  }
+  function legSum(){var t={eur:0,brl:0};L.forEach(function(l,i){if(l.off)return;var a=parseAmt(legVal(i));if(a){if(a.cur==='BRL')t.brl+=a.v;else t.eur+=a.v;}});return t;}
+  function totalTxt(t){var p=[];if(t.eur||!t.brl)p.push('€ '+money(t.eur));if(t.brl)p.push('R$ '+money(t.brl));return p.join(' + ');}
+
+  /* ---------- RENDER ---------- */
+  function renderNav(){
+    var d=D[S.day];
+    $('dayLabel').textContent='Dia '+(S.day+1)+' de '+D.length;
+    $('dayTitle').textContent=WK[d[2]]+', '+d[0]+' de '+MES[d[1]];
+    $('daySub').textContent=d[3];
+  }
+  function renderCards(){
+    var t=todayIso(), next=null;
+    for(var i=0;i<L.length;i++){if(L[i].iso>=t){next=L[i];break;}}
+    var bought=L.filter(function(l){return l.bought;}).length;
+    var nextHtml=next
+      ? '<div class="v">'+next.dd+'/'+(next.iso.slice(5,7))+' · '+esc(next.time)+'</div><div class="s">'+esc(next.mode)+' · '+esc(next.route)+'</div>'
+      : '<div class="v">Viagem concluída</div>';
+    $('cards').innerHTML=
+      '<div class="card dark"><div class="k">Próximo trecho</div>'+nextHtml+'</div>'+
+      '<div class="card"><div class="k">Passagens</div><div class="v">'+bought+' de '+L.length+' trechos</div><div class="s">Comprados: voos Brasil ↔ Lisboa · ônibus 15/12 · voo 18/12 · trem 23/12 · ônibus 27/12</div><button class="pill" type="button" data-act="tab" data-v="leg">Ver transporte</button></div>';
+  }
+  function renderTabs(){
+    var T=[['dia','Dia a dia',D.length+' dias'],['hotel','Hotéis','5 estadias'],['val','Valores',totalTxt(totals())+' informados']];
+    $('tabs').innerHTML=T.map(function(t){
+      return '<button class="tab" role="tab" type="button" data-act="tab" data-v="'+t[0]+'" aria-selected="'+(S.tab===t[0]&&S.q.trim().length<2)+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>';
+    }).join('');
+  }
+  function panelDia(){
+    var d=D[S.day];
+    var chips=D.map(function(x,i){return '<button class="chip" type="button" data-act="day" data-v="'+i+'" aria-pressed="'+(i===S.day)+'" aria-label="'+x[0]+' de '+MES[x[1]]+'"><small>'+x[2]+'</small><b>'+x[0]+'</b></button>';}).join('');
+    var n=d[4].filter(function(x){return x.f!=='s'&&x.f!=='w';}).length;
+    var strip='<div class="strip"><div class="chips">'+chips+'</div><div><div class="k">'+WK[d[2]]+'</div><div class="v">'+esc(d[3])+'</div><div class="s">'+n+' itens no dia</div></div></div>';
+    var rows=d[4].map(function(x){
+      if(x.f==='w')return '<p class="warn"><b>'+esc(x.x)+'</b>'+(x.s?'<span>'+esc(x.s)+'</span>':'')+'</p>';
+      if(x.f==='s')return '<div class="stay">'+esc(x.x)+'</div>';
+      return '<div class="drow'+(x.f==='h'?' h':'')+'"><span class="t">'+esc(x.t)+'</span><div><div class="x">'+esc(x.x)+'</div>'+(x.s?'<div class="s">'+esc(x.s)+'</div>':'')+'</div></div>';
+    }).join('');
+    var note=getv('note:'+S.day,'');
+    return strip+rows+'<div class="note"><div class="k">Anotações do dia</div>'+edHtml('note:'+S.day,note,true,'Toque para anotar (aparece em todos os aparelhos)')+'</div>';
+  }
+  function panelLeg(){
+    var bought=L.filter(function(l){return l.bought;}).length;
+    var strip='<div class="strip"><div><div class="k">Comprados</div><div class="v">'+bought+'</div></div><div><div class="k">A anexar</div><div class="v">'+(L.length-bought)+'</div></div><div><div class="k">Valor informado</div><div class="v">'+totalTxt(totals('leg'))+'</div></div><div class="s">Toque em um trecho para ver reserva, lugares e bagagem.</div></div>';
+    return strip+L.map(function(l,li){
+      var f=l.f.map(function(x){
+        var ed=(x[1].charAt(0)==='['||x[0]==='Valor');
+        var key=x[0]==='Valor'?'val:leg:'+li:'leg:'+li+':'+x[0];
+        return ed?[x[0],getv(key,x[1]),key]:[x[0],x[1]];
+      }), st=seatTxt(l);
+      if(st){var idx=f.length;for(var i=0;i<f.length;i++){if(f[i][0]==='Valor'||f[i][0]==='Atenção'||f[i][0]==='Contato'){idx=i;break;}}f.splice(idx,0,['Lugar',st]);}
+      return '<details class="item"><summary>'+box(l.dd,l.mon)+'<div><div class="item-title">'+esc(l.route)+'</div><div class="item-sub">'+esc(l.mode)+' · '+esc(l.sub)+'</div></div><div class="item-right"><span>'+esc(l.time)+'</span><span class="chipst '+(l.bought?'ok':'no')+'">'+(l.bought?'Comprado':'A anexar')+'</span></div></summary>'+detailHtml(f)+'</details>';
+    }).join('');
+  }
+  function hotSt(hi,k){return getv('hotel:'+hi+':'+k,hd(hi,k,'nao'))==='sim';}
+  function stChips(hi){
+    var p=hotSt(hi,'Pago'),r=hotSt(hi,'Reservado')||p;
+    return '<span class="chipst '+(r?'ok':'no')+'">'+(r?'Reservado':'Não reservado')+'</span> <span class="chipst '+(p?'ok':'no')+'">'+(p?'Pago':'Não pago')+'</span>';
+  }
+  function stBar(hi){
+    function sw(k,t){var on=hotSt(hi,k);return '<button type="button" class="sw" role="switch" aria-checked="'+on+'" data-act="hst" data-v="hotel:'+hi+':'+k+'"><span class="swbox">'+(on?'✓':'')+'</span>'+t+'</button>';}
+    return '<div class="hst">'+sw('Reservado','Reservado')+sw('Pago','Pago')+'</div>';
+  }
+  function panelHotel(){
+    var strip='<div class="strip"><div><div class="k">Em hotel</div><div class="v">18 noites</div></div><div><div class="k">No ônibus</div><div class="v">1 noite</div></div><div><div class="k">Total</div><div class="v">19 noites</div></div></div>';
+    var tt=totals('hotel'),hc=0;H.forEach(function(h,i){if(parseAmt(hotVal(i)))hc++;});
+    strip='<div class="strip"><div><div class="k">Hospedagem · total informado</div><div class="v">'+(hc?totalTxt({eur:tt.eur-legSum().eur,brl:tt.brl-legSum().brl}):'—')+'</div><div class="s">'+hc+' de '+H.length+' estadias com valor</div><div class="s">Reservadas: '+H.filter(function(h,i){return hotSt(i,'Reservado')||hotSt(i,'Pago');}).length+' de '+H.length+' · Pagas: '+H.filter(function(h,i){return hotSt(i,'Pago');}).length+' de '+H.length+'</div></div></div>'+strip;
+    return strip+H.map(function(h,hi){
+      var base=[['Valor','[a informar]']].concat(COM.slice(0,2),h.f,COM.slice(2).filter(function(x){return x[0]!=='Pagamento';}),[['Link','[link da reserva]']]);
+      var f=base.map(function(x){var key=x[0]==='Valor'?'val:hotel:'+hi:'hotel:'+hi+':'+x[0];return [x[0],getv(key,hd(hi,x[0],x[1])),key];});
+      var nome=getv('hotel:'+hi+':Hotel',hd(hi,'Hotel','[nome do hotel]'));
+      return '<details class="item"><summary>'+box(h.dd,h.mon)+'<div><div class="item-title">'+esc(h.city)+'</div><div class="item-sub">'+h.range+' · '+h.n+(h.n>1?' noites':' noite')+'</div></div><div class="item-right"><span'+(nome.charAt(0)==='['?' class="ph"':'')+'>'+esc(nome)+'</span>'+(function(){var a=parseAmt(hotVal(hi));return a?'<span>'+(a.cur==='BRL'?'R$ ':'€ ')+money(a.v)+'</span>':'<span class="ph">[valor a informar]</span>';})()+'<span>'+stChips(hi)+'</span></div></summary>'+stBar(hi)+detailHtml(f)+'</details>';
+    }).join('');
+  }
+  function panelCity(){
+    var strip='<div class="strip"><div><div class="k">Cidades</div><div class="v">4</div></div><div><div class="k">Noites</div><div class="v">19</div></div><div class="s">Portugal + Espanha</div></div>';
+    return strip+C.map(function(c){
+      return '<div class="item-row">'+box(c.dd,c.mon)+'<div><div class="item-title">'+esc(c.n)+'</div><div class="item-sub">'+esc(c.sub)+'</div></div><div class="item-right"><span>'+c.r+'</span></div></div>';
+    }).join('');
+  }
+  function panelTl(){
+    return '<div class="tl">'+TL.map(function(x,i){
+      var cls='tlrow '+x.k+(i===0?' first':'')+(i===TL.length-1?' last':'');
+      var body=x.k==='city'
+        ? '<div class="tlcity"><h3>'+esc(x.n)+'</h3><p>'+esc(x.c)+'</p><p>'+esc(x.d)+'</p></div>'
+        : '<div class="tlleg"><span class="tag">'+esc(x.tag)+'</span><b>'+esc(x.route)+'</b><div class="item-sub" style="margin-top:4px">'+esc(x.when)+'</div></div>';
+      return '<div class="'+cls+'"><div class="tlrail"><div class="tlline"></div><div class="tldot"></div></div><div class="tlbody">'+body+'</div></div>';
+    }).join('')+'</div>';
+  }
+
+  /* ---------- COMPRAS CAROL ---------- */
+  function parseC(s){var a=parseAmt(s);if(a&&!/€|EUR|R\$|BRL/i.test(String(s)))a.cur='BRL';return a;}
+  var SEEDV={s17:'R$ 210,00'};
+  function ccv(id){return getv('ccv:'+id,SEEDV[id]||'');}
+  function comprasItems(){
+    var SEED=[['s1','Touca bege'],['s2','Lenço bordô'],['s3','Conjunto térmico branco'],['s4','Mochila-mala'],['s5','Mala 10 kg'],['s6','Meia-calça forrada'],['s7','Pares de meia térmica'],['s8','Tricô preto'],['s9','Gola alta off-white'],['s10','Luva bege'],['s11','Suéter cinza'],['s12','Niamicida'],['s13','Protetor solar'],['s14','Contorno stich'],['s15','Pó'],['s16','Cinto off-white'],['s17','Glicoisdim']],out=[],seen={};
+    SEED.forEach(function(x){seen[x[0]]=1;var nm=getv('cc:'+x[0],x[1]);if(nm&&nm!=='-')out.push({id:x[0],nome:nm});});
+    var extra=[];Object.keys(F).forEach(function(k){
+      if(k.indexOf('cc:')===0&&F[k]&&!seen[k.slice(3)])extra.push({id:k.slice(3),nome:F[k]});
+    });
+    extra.sort(function(a,b){return a.id<b.id?-1:1;});return out.concat(extra);
+  }
+  function comprasTotals(){
+    var all={EUR:0,BRL:0},ok={EUR:0,BRL:0},n=0,done=0,priced=0;
+    comprasItems().forEach(function(x){
+      n++;var b=getv('ccb:'+x.id,'')==='sim';if(b)done++;
+      var a=parseC(ccv(x.id));if(a){priced++;all[a.cur]+=a.v;if(b)ok[a.cur]+=a.v;}
+    });
+    return {all:{eur:all.EUR,brl:all.BRL},ok:{eur:ok.EUR,brl:ok.BRL},n:n,done:done,priced:priced};
+  }
+  function ctxt(t){return (t.eur||t.brl)?totalTxt(t).replace(/^€ 0,00 \+ /,''):'R$ 0,00';}
+  function comprasCount(){var t=comprasTotals();return t.n?t.done+' de '+t.n+' comprados':'sem itens';}
+  function panelCompras(){
+    var t=comprasTotals(),items=comprasItems();
+    var falta={eur:t.all.eur-t.ok.eur,brl:t.all.brl-t.ok.brl};
+    var strip='<div class="strip"><div><div class="k">Total das compras</div><div class="v">'+ctxt(t.all)+'</div><div class="s">'+t.priced+' de '+t.n+' itens com valor</div></div><div><div class="k">Já comprado</div><div class="v">'+ctxt(t.ok)+'</div><div class="s">'+t.done+' de '+t.n+' itens</div></div><div><div class="k">Falta comprar</div><div class="v">'+ctxt(falta)+'</div></div></div>';
+    var add='<div class="cadd"><input class="edin" id="ccnome" type="text" maxlength="120" placeholder="Item a comprar (ex.: casaco impermeável)" aria-label="Item a comprar"><input class="edin" id="ccval" type="text" inputmode="decimal" maxlength="30" placeholder="Valor (ex.: 250,00)" aria-label="Valor"><button type="button" class="btn-red" data-act="ccadd">Incluir</button></div>';
+    var rows=items.length?items.map(function(x){
+      var b=getv('ccb:'+x.id,'')==='sim';
+      return '<div class="crow" data-done="'+b+'"><button type="button" class="mrow" style="padding:0;min-height:44px;display:flex;justify-content:center;border:0;width:44px" role="checkbox" aria-checked="'+b+'" aria-label="Marcar como comprado" data-act="ccchk" data-v="'+x.id+'"><span class="mbox" style="'+(b?'background:var(--green);border-color:var(--green)':'')+'">'+(b?'✓':'')+'</span></button><div class="mt">'+edHtml('cc:'+x.id,x.nome,false,'Nome do item')+'</div><div class="cv">'+edHtml('ccv:'+x.id,ccv(x.id),false,'Informar valor')+'</div><button type="button" class="mdel" aria-label="Remover item" data-act="ccdel" data-v="'+x.id+'">×</button></div>';
+    }).join(''):'<div class="item-row"><div><div class="item-title">Nenhum item ainda</div><div class="item-sub">Escreva o item acima e toque em Incluir. Depois toque no valor para preencher.</div></div></div>';
+    return strip+add+'<div class="stay">Itens <span class="mcnt">sem símbolo, o valor conta como R$; use € para euro</span></div>'+rows;
+  }
+  function panelVal(){
+    var ta=totals();
+    var strip='<div class="strip"><div><div class="k">Total informado</div><div class="v">'+totalTxt(ta)+'</div><div class="s">'+ta.count+' de '+ta.total+' itens com valor</div></div><div class="s">Toque em um valor para editar. Use € ou R$ (ex.: R$ 600,00); sem símbolo, vale €.</div></div>';
+    function row(b,t,sub,key,val,chip){
+      return '<div class="item-row">'+b+'<div><div class="item-title">'+esc(t)+'</div><div class="item-sub">'+esc(sub)+'</div></div><div class="item-right">'+edHtml(key,val,false,'Informar valor')+'<span class="chipst '+chip[0]+'">'+chip[1]+'</span></div></div>';
+    }
+    var legs=L.map(function(l,i){
+      if(l.off)return '';var v=legVal(i),has=!!parseAmt(v);
+      return row(box(l.dd,l.mon),l.route,l.mode+' · '+l.sub,'val:leg:'+i,v,has?['ok',l.bought?'Pago':'Informado']:['no','A informar']);
+    }).join('');
+    var hot=H.map(function(h,i){
+      var v=hotVal(i),has=!!parseAmt(v);
+      return row(box(h.dd,h.mon),'Hotel · '+h.city,h.range+' · '+h.n+(h.n>1?' noites':' noite'),'val:hotel:'+i,v,has?(hotSt(i,'Pago')?['ok','Pago']:['ok','Informado']):['no','A informar']);
+    }).join('');
+    return strip+'<div class="stay">Transporte</div>'+legs+'<div class="stay">Hospedagem</div>'+hot;
+  }
+  function panelSearch(){
+    var q=S.q.trim().toLowerCase(), out=[];
+    D.forEach(function(d,i){d[4].forEach(function(x){
+      if(x.f==='s'||x.f==='w')return;
+      var hay=(x.x+' '+x.s+' '+d[3]).toLowerCase();
+      if(hay.indexOf(q)>-1)out.push({i:i,d:d,x:x});
+    });});
+    var strip='<div class="strip"><div><div class="k">Busca</div><div class="v">'+out.length+' resultado'+(out.length===1?'':'s')+'</div></div></div>';
+    if(!out.length)return strip+'<div class="empty">Nada encontrado para “'+esc(S.q.trim())+'”.</div>';
+    return strip+out.map(function(o){
+      return '<button type="button" class="item-row" data-act="goday" data-v="'+o.i+'" style="width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer">'+box(o.d.dd,MON[o.d[1]])+'<div><div class="item-title">'+esc(o.x.x)+'</div><div class="item-sub">'+esc(o.d[3])+(o.x.s?' · '+esc(o.x.s):'')+'</div></div><div class="item-right"><span>'+esc(o.x.t)+'</span></div></button>';
+    }).join('');
+  }
+
+  /* ---------- MALA ---------- */
+  var MALA=[
+   ['Documentos e dinheiro',[
+    ['pass','Passaportes','Validade mínima conforme exigência de entrada; levar também cópia digital'],
+    ['bil','Passagens e cartões de embarque','Voos BH–Lisboa e Porto–Barcelona (18/12), ônibus e trens; salvar offline'],
+    ['seg','Seguro-viagem','Apólice e telefone de assistência no celular'],
+    ['hot','Reservas de hotel','Comprovantes salvos offline'],
+    ['ing','Ingressos e agendamentos','Sagrada Família, Parc Güell, Casa Batlló, Prado, Sintra, Montserrat, Toledo'],
+    ['cnh','CNH e Permissão Internacional para Dirigir','Para o carro de 30/12 (Óbidos, Alcobaça e Nazaré)'],
+    ['car','Cartões de crédito e débito','Avisar o banco da viagem; levar mais de um cartão, em locais separados'],
+    ['eur','Euros em espécie','Para gorjetas, banheiros e pequenas compras'],
+    ['cop','Cópias dos documentos','Digitais (nuvem) e uma via impressa, separada dos originais']]],
+   ['Eletrônicos',[
+    ['adp','Adaptador de tomada','Europa usa tipos C/F; levar mais de um'],
+    ['cel','Celular, carregador e cabos',''],
+    ['pwr','Power bank','Somente na bagagem de mão'],
+    ['esim','Chip internacional ou eSIM','Ativar antes de embarcar'],
+    ['map','Mapas e traduções offline','Baixar Lisboa, Porto, Barcelona e Madri'],
+    ['fon','Fones de ouvido','']]],
+   ['Roupas (inverno)',[
+    ['cas','Casaco impermeável e quente','Camadas funcionam melhor que uma peça só'],
+    ['ter','Blusas térmicas',''],
+    ['cal','Calças e blusas de frio',''],
+    ['lut','Gorro, cachecol e luvas',''],
+    ['mei','Meias e roupas íntimas','Contar para a lavagem a cada 7 dias'],
+    ['sap','Calçado confortável e impermeável','Muita caminhada em calçadas de pedra'],
+    ['rev','Roupa do Réveillon (31/12)',''],
+    ['dor','Pijama','']]],
+   ['Higiene e saúde',[
+    ['rem','Medicamentos de uso pessoal','Na embalagem original, com receita'],
+    ['liq','Líquidos até 100 ml','Na bagagem de mão, em saco transparente'],
+    ['hig','Escova, creme dental e itens de higiene',''],
+    ['sol','Hidratante e protetor labial','Frio seco resseca a pele'],
+    ['far','Kit básico de primeiros socorros','Curativos, analgésico']]],
+   ['Bagagem',[
+    ['reg','Conferir regras de bagagem de cada trecho','Voos, FlixBus e trens têm limites diferentes'],
+    ['cad','Cadeado','Com trava compatível com inspeção'],
+    ['moc','Mochila de passeio',''],
+    ['bal','Balança ou pesagem das malas antes de sair',''],
+    ['sac','Sacola dobrável','Para as compras e a volta']]],
+   ['Antes de sair',[
+    ['chk','Check-in online dos voos',''],
+    ['cas2','Casa: lixo, água, luz e gás','Avisar alguém de confiança'],
+    ['rot','Compartilhar o roteiro com família','Link do site e contatos de hospedagem'],
+    ['cel2','Carregar tudo na véspera','']]]
+  ];
+  MALA.forEach(function(g){g.hide=true;}); /* lista padrão removida: a Mala começa vazia */
+  MALA[2].hide=true; /* grupo 'Roupas (inverno)' removido; índices mantidos para não alterar marcações salvas */
+  var MCAT=MALA.map(function(g){return g[0];});
+  function malaId(c,i){return 'mala:'+c+'-'+i;}
+  var MSEED=[['a01','Documentos e dinheiro','Passaportes'],['a02','Documentos e dinheiro','Cartões de crédito físicos'],['a03','Conferir','Seguro-viagem'],['a04','Conferir','Chip internacional'],['a05','Conferir','Meias térmicas'],['a06','Saúde','Remédios'],['a07','Mala','Pesar a mala'],['a08','Documentos e dinheiro','Cartão Wise'],['a09','Itens','Barras de proteína'],['a10','Conferir','Salas VIP']];
+  function malaCustom(){
+    var out=[];MSEED.forEach(function(x){var k='mx:'+x[0],v=F[k];if(v==='-')return;if(v&&v.indexOf('|')>-1)return;out.push({k:k,cat:x[1],t:x[2]});});
+    Object.keys(F).forEach(function(k){
+      if(k.indexOf('mx:')!==0)return;var v=F[k]||'';var j=v.indexOf('|');
+      if(j<0)return;var g=v.slice(0,j);if(/^\d+$/.test(g))g=MCAT[parseInt(g,10)]||'';
+      out.push({k:k,cat:g.trim(),t:v.slice(j+1)});
+    });
+    out.sort(function(a,b){return a.k<b.k?-1:1;});return out;
+  }
+  function malaTotals(){
+    var tot=0,done=0;
+    MALA.forEach(function(g,c){if(g.hide)return;g[1].forEach(function(it,i){tot++;if(getv(malaId(c,i),''))done++;});});
+    malaCustom().forEach(function(x){tot++;if(getv('mk:'+x.k.slice(3),''))done++;});
+    return {tot:tot,done:done};
+  }
+  function malaCount(){var t=malaTotals();return t.done+' de '+t.tot+' itens';}
+  function mrow(id,t,sub,del){
+    var on=!!getv(id,'');
+    return '<div style="position:relative"><button type="button" class="mrow" role="checkbox" aria-checked="'+on+'" data-act="mchk" data-v="'+id+'"><span class="mbox">'+(on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':'')+'</span><span><div class="mt">'+esc(t)+'</div>'+(sub?'<div class="ms">'+esc(sub)+'</div>':'')+'</span><span></span></button>'+(del?'<button type="button" class="mdel" aria-label="Remover item" data-act="mdel" data-v="'+del+'" style="position:absolute;right:12px;top:10px">×</button>':'')+'</div>';
+  }
+  function panelMala(){
+    var t=malaTotals(),pct=t.tot?Math.round(t.done*100/t.tot):0,cust=malaCustom();
+    var strip='<div class="strip"><div><div class="k">Mala pronta</div><div class="v">'+t.done+' de '+t.tot+' itens</div><div class="mbar" aria-hidden="true"><i style="width:'+pct+'%"></i></div></div><div class="s">Toque para marcar. As marcas e os itens que você incluir aparecem em todos os aparelhos.</div></div>';
+    var groups=[],map={};cust.forEach(function(x){var g=x.cat||'Itens';if(!map[g]){map[g]=[];groups.push(g);}map[g].push(x);});
+    var add='<div class="madd"><input class="edin" id="maltxt" type="text" maxlength="120" placeholder="Novo item (ex.: guarda-chuva)" aria-label="Novo item"><input class="edin" id="malgrp" type="text" maxlength="40" list="malgrps" placeholder="Grupo (opcional)" aria-label="Grupo" style="flex:1 1 140px"><datalist id="malgrps">'+groups.map(function(g){return '<option value="'+esc(g)+'">';}).join('')+'</datalist><button type="button" class="btn-red" data-act="madd">Incluir</button></div>';
+    var body=groups.length?groups.map(function(g){
+      var d=map[g].filter(function(x){return getv('mk:'+x.k.slice(3),'');}).length;
+      return '<div class="stay">'+esc(g)+'<span class="mcnt">'+d+'/'+map[g].length+'</span></div>'+map[g].map(function(x){return mrow('mk:'+x.k.slice(3),x.t,'',x.k);}).join('');
+    }).join(''):'<div class="item-row"><div><div class="item-title">Lista vazia</div><div class="item-sub">Escreva o item acima, escolha um grupo se quiser e toque em Incluir.</div></div></div>';
+    return strip+add+body;
+  }
+  /* ---------- COMPRAS CAROL ---------- */
+  function parseC(s){var a=parseAmt(s);if(a&&!/€|EUR|R\$|BRL/i.test(String(s)))a.cur='BRL';return a;}
+  var SEEDV={s17:'R$ 210,00'};
+  function ccv(id){return getv('ccv:'+id,SEEDV[id]||'');}
+  function comprasItems(){
+    var SEED=[['s1','Touca bege'],['s2','Lenço bordô'],['s3','Conjunto térmico branco'],['s4','Mochila-mala'],['s5','Mala 10 kg'],['s6','Meia-calça forrada'],['s7','Pares de meia térmica'],['s8','Tricô preto'],['s9','Gola alta off-white'],['s10','Luva bege'],['s11','Suéter cinza'],['s12','Niamicida'],['s13','Protetor solar'],['s14','Contorno stich'],['s15','Pó'],['s16','Cinto off-white'],['s17','Glicoisdim']],out=[],seen={};
+    SEED.forEach(function(x){seen[x[0]]=1;var nm=getv('cc:'+x[0],x[1]);if(nm&&nm!=='-')out.push({id:x[0],nome:nm});});
+    var extra=[];Object.keys(F).forEach(function(k){
+      if(k.indexOf('cc:')===0&&F[k]&&!seen[k.slice(3)])extra.push({id:k.slice(3),nome:F[k]});
+    });
+    extra.sort(function(a,b){return a.id<b.id?-1:1;});return out.concat(extra);
+  }
+  function comprasTotals(){
+    var all={EUR:0,BRL:0},ok={EUR:0,BRL:0},n=0,done=0,priced=0;
+    comprasItems().forEach(function(x){
+      n++;var b=getv('ccb:'+x.id,'')==='sim';if(b)done++;
+      var a=parseC(ccv(x.id));if(a){priced++;all[a.cur]+=a.v;if(b)ok[a.cur]+=a.v;}
+    });
+    return {all:{eur:all.EUR,brl:all.BRL},ok:{eur:ok.EUR,brl:ok.BRL},n:n,done:done,priced:priced};
+  }
+  function ctxt(t){return (t.eur||t.brl)?totalTxt(t).replace(/^€ 0,00 \+ /,''):'R$ 0,00';}
+  function comprasCount(){var t=comprasTotals();return t.n?t.done+' de '+t.n+' comprados':'sem itens';}
+  function panelCompras(){
+    var t=comprasTotals(),items=comprasItems();
+    var falta={eur:t.all.eur-t.ok.eur,brl:t.all.brl-t.ok.brl};
+    var strip='<div class="strip"><div><div class="k">Total das compras</div><div class="v">'+ctxt(t.all)+'</div><div class="s">'+t.priced+' de '+t.n+' itens com valor</div></div><div><div class="k">Já comprado</div><div class="v">'+ctxt(t.ok)+'</div><div class="s">'+t.done+' de '+t.n+' itens</div></div><div><div class="k">Falta comprar</div><div class="v">'+ctxt(falta)+'</div></div></div>';
+    var add='<div class="cadd"><input class="edin" id="ccnome" type="text" maxlength="120" placeholder="Item a comprar (ex.: casaco impermeável)" aria-label="Item a comprar"><input class="edin" id="ccval" type="text" inputmode="decimal" maxlength="30" placeholder="Valor (ex.: 250,00)" aria-label="Valor"><button type="button" class="btn-red" data-act="ccadd">Incluir</button></div>';
+    var rows=items.length?items.map(function(x){
+      var b=getv('ccb:'+x.id,'')==='sim';
+      return '<div class="crow" data-done="'+b+'"><button type="button" class="mrow" style="padding:0;min-height:44px;display:flex;justify-content:center;border:0;width:44px" role="checkbox" aria-checked="'+b+'" aria-label="Marcar como comprado" data-act="ccchk" data-v="'+x.id+'"><span class="mbox" style="'+(b?'background:var(--green);border-color:var(--green)':'')+'">'+(b?'✓':'')+'</span></button><div class="mt">'+edHtml('cc:'+x.id,x.nome,false,'Nome do item')+'</div><div class="cv">'+edHtml('ccv:'+x.id,ccv(x.id),false,'Informar valor')+'</div><button type="button" class="mdel" aria-label="Remover item" data-act="ccdel" data-v="'+x.id+'">×</button></div>';
+    }).join(''):'<div class="item-row"><div><div class="item-title">Nenhum item ainda</div><div class="item-sub">Escreva o item acima e toque em Incluir. Depois toque no valor para preencher.</div></div></div>';
+    return strip+add+'<div class="stay">Itens <span class="mcnt">sem símbolo, o valor conta como R$; use € para euro</span></div>'+rows;
+  }
+  function panelVal(){
+    var ta=totals();
+    var strip='<div class="strip"><div><div class="k">Total informado</div><div class="v">'+totalTxt(ta)+'</div><div class="s">'+ta.count+' de '+ta.total+' itens com valor</div></div><div class="s">Toque em um valor para editar. Use € ou R$ (ex.: R$ 600,00); sem símbolo, vale €.</div></div>';
+    function row(b,t,sub,key,val,chip){
+      return '<div class="item-row">'+b+'<div><div class="item-title">'+esc(t)+'</div><div class="item-sub">'+esc(sub)+'</div></div><div class="item-right">'+edHtml(key,val,false,'Informar valor')+'<span class="chipst '+chip[0]+'">'+chip[1]+'</span></div></div>';
+    }
+    var legs=L.map(function(l,i){
+      if(l.off)return '';var v=legVal(i),has=!!parseAmt(v);
+      return row(box(l.dd,l.mon),l.route,l.mode+' · '+l.sub,'val:leg:'+i,v,has?['ok',l.bought?'Pago':'Informado']:['no','A informar']);
+    }).join('');
+    var hot=H.map(function(h,i){
+      var v=hotVal(i),has=!!parseAmt(v);
+      return row(box(h.dd,h.mon),'Hotel · '+h.city,h.range+' · '+h.n+(h.n>1?' noites':' noite'),'val:hotel:'+i,v,has?(hotSt(i,'Pago')?['ok','Pago']:['ok','Informado']):['no','A informar']);
+    }).join('');
+    return strip+'<div class="stay">Transporte</div>'+legs+'<div class="stay">Hospedagem</div>'+hot;
+  }
+  function panelSearch(){
+    var q=S.q.trim().toLowerCase(), out=[];
+    D.forEach(function(d,i){d[4].forEach(function(x){
+      if(x.f==='s'||x.f==='w')return;
+      var hay=(x.x+' '+x.s+' '+d[3]).toLowerCase();
+      if(hay.indexOf(q)>-1)out.push({i:i,d:d,x:x});
+    });});
+    var strip='<div class="strip"><div><div class="k">Busca</div><div class="v">'+out.length+' resultado'+(out.length===1?'':'s')+'</div></div></div>';
+    if(!out.length)return strip+'<div class="empty">Nada encontrado para “'+esc(S.q.trim())+'”.</div>';
+    return strip+out.map(function(o){
+      return '<button type="button" class="item-row" data-act="goday" data-v="'+o.i+'" style="width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer">'+box(o.d.dd,MON[o.d[1]])+'<div><div class="item-title">'+esc(o.x.x)+'</div><div class="item-sub">'+esc(o.d[3])+(o.x.s?' · '+esc(o.x.s):'')+'</div></div><div class="item-right"><span>'+esc(o.x.t)+'</span></div></button>';
+    }).join('');
+  }
+
+  /* ---------- MALA ---------- */
+  var MALA=[
+   ['Documentos e dinheiro',[
+    ['pass','Passaportes','Validade mínima conforme exigência de entrada; levar também cópia digital'],
+    ['bil','Passagens e cartões de embarque','Voos BH–Lisboa e Porto–Barcelona (18/12), ônibus e trens; salvar offline'],
+    ['seg','Seguro-viagem','Apólice e telefone de assistência no celular'],
+    ['hot','Reservas de hotel','Comprovantes salvos offline'],
+    ['ing','Ingressos e agendamentos','Sagrada Família, Parc Güell, Casa Batlló, Prado, Sintra, Montserrat, Toledo'],
+    ['cnh','CNH e Permissão Internacional para Dirigir','Para o carro de 30/12 (Óbidos, Alcobaça e Nazaré)'],
+    ['car','Cartões de crédito e débito','Avisar o banco da viagem; levar mais de um cartão, em locais separados'],
+    ['eur','Euros em espécie','Para gorjetas, banheiros e pequenas compras'],
+    ['cop','Cópias dos documentos','Digitais (nuvem) e uma via impressa, separada dos originais']]],
+   ['Eletrônicos',[
+    ['adp','Adaptador de tomada','Europa usa tipos C/F; levar mais de um'],
+    ['cel','Celular, carregador e cabos',''],
+    ['pwr','Power bank','Somente na bagagem de mão'],
+    ['esim','Chip internacional ou eSIM','Ativar antes de embarcar'],
+    ['map','Mapas e traduções offline','Baixar Lisboa, Porto, Barcelona e Madri'],
+    ['fon','Fones de ouvido','']]],
+   ['Roupas (inverno)',[
+    ['cas','Casaco impermeável e quente','Camadas funcionam melhor que uma peça só'],
+    ['ter','Blusas térmicas',''],
+    ['cal','Calças e blusas de frio',''],
+    ['lut','Gorro, cachecol e luvas',''],
+    ['mei','Meias e roupas íntimas','Contar para a lavagem a cada 7 dias'],
+    ['sap','Calçado confortável e impermeável','Muita caminhada em calçadas de pedra'],
+    ['rev','Roupa do Réveillon (31/12)',''],
+    ['dor','Pijama','']]],
+   ['Higiene e saúde',[
+    ['rem','Medicamentos de uso pessoal','Na embalagem original, com receita'],
+    ['liq','Líquidos até 100 ml','Na bagagem de mão, em saco transparente'],
+    ['hig','Escova, creme dental e itens de higiene',''],
+    ['sol','Hidratante e protetor labial','Frio seco resseca a pele'],
+    ['far','Kit básico de primeiros socorros','Curativos, analgésico']]],
+   ['Bagagem',[
+    ['reg','Conferir regras de bagagem de cada trecho','Voos, FlixBus e trens têm limites diferentes'],
+    ['cad','Cadeado','Com trava compatível com inspeção'],
+    ['moc','Mochila de passeio',''],
+    ['bal','Balança ou pesagem das malas antes de sair',''],
+    ['sac','Sacola dobrável','Para as compras e a volta']]],
+   ['Antes de sair',[
+    ['chk','Check-in online dos voos',''],
+    ['cas2','Casa: lixo, água, luz e gás','Avisar alguém de confiança'],
+    ['rot','Compartilhar o roteiro com família','Link do site e contatos de hospedagem'],
+    ['cel2','Carregar tudo na véspera','']]]
+  ];
+  MALA.forEach(function(g){g.hide=true;}); /* lista padrão removida: a Mala começa vazia */
+  MALA[2].hide=true; /* grupo 'Roupas (inverno)' removido; índices mantidos para não alterar marcações salvas */
+  var MCAT=MALA.map(function(g){return g[0];});
+  function malaId(c,i){return 'mala:'+c+'-'+i;}
+  var MSEED=[['a01','Documentos e dinheiro','Passaportes'],['a02','Documentos e dinheiro','Cartões de crédito físicos'],['a03','Conferir','Seguro-viagem'],['a04','Conferir','Chip internacional'],['a05','Conferir','Meias térmicas'],['a06','Saúde','Remédios'],['a07','Mala','Pesar a mala'],['a08','Documentos e dinheiro','Cartão Wise'],['a09','Itens','Barras de proteína'],['a10','Conferir','Salas VIP']];
+  function malaCustom(){
+    var out=[];MSEED.forEach(function(x){var k='mx:'+x[0],v=F[k];if(v==='-')return;if(v&&v.indexOf('|')>-1)return;out.push({k:k,cat:x[1],t:x[2]});});
+    Object.keys(F).forEach(function(k){
+      if(k.indexOf('mx:')!==0)return;var v=F[k]||'';var j=v.indexOf('|');
+      if(j<0)return;var g=v.slice(0,j);if(/^\d+$/.test(g))g=MCAT[parseInt(g,10)]||'';
+      out.push({k:k,cat:g.trim(),t:v.slice(j+1)});
+    });
+    out.sort(function(a,b){return a.k<b.k?-1:1;});return out;
+  }
+  function malaTotals(){
+    var tot=0,done=0;
+    MALA.forEach(function(g,c){if(g.hide)return;g[1].forEach(function(it,i){tot++;if(getv(malaId(c,i),''))done++;});});
+    malaCustom().forEach(function(x){tot++;if(getv('mk:'+x.k.slice(3),''))done++;});
+    return {tot:tot,done:done};
+  }
+  function malaCount(){var t=malaTotals();return t.done+' de '+t.tot+' itens';}
+  function mrow(id,t,sub,del){
+    var on=!!getv(id,'');
+    return '<div style="position:relative"><button type="button" class="mrow" role="checkbox" aria-checked="'+on+'" data-act="mchk" data-v="'+id+'"><span class="mbox">'+(on?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>':'')+'</span><span><div class="mt">'+esc(t)+'</div>'+(sub?'<div class="ms">'+esc(sub)+'</div>':'')+'</span><span></span></button>'+(del?'<button type="button" class="mdel" aria-label="Remover item" data-act="mdel" data-v="'+del+'" style="position:absolute;right:12px;top:10px">×</button>':'')+'</div>';
+  }
+  function renderPanel(){
+    var h;
+    if(S.q.trim().length>=2)h=panelSearch();
+    else if(S.tab==='dia')h=panelDia();
+    else if(S.tab==='hotel')h=panelHotel();
+    else if(S.tab==='val')h=panelVal();
+    else h=panelDia();
+    var pn=$('panel'),open=[],tabKey=S.tab+'|'+S.q;
+    if(RP.key===tabKey){var ds=pn.querySelectorAll('details');for(var i=0;i<ds.length;i++){if(ds[i].open)open.push(i);}}
+    pn.innerHTML=h;
+    if(RP.key===tabKey&&open.length){var nd=pn.querySelectorAll('details');open.forEach(function(i){if(nd[i])nd[i].open=true;});}
+    RP.key=tabKey;
+  }
+  var RP={key:''};
+  function renderAll(){renderNav();renderCards();renderTabs();renderPanel();save();}
+
+  /* ---------- EVENTOS ---------- */
+  function setDay(i){S.day=Math.max(0,Math.min(D.length-1,i));S.tab='dia';S.q='';$('q').value='';renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+  document.addEventListener('click',function(e){
+    var ed=e.target.closest&&e.target.closest('[data-edit]');
+    if(ed){startEdit(ed);return;}
+    var b=e.target.closest('[data-act]');if(!b)return;
+    var a=b.getAttribute('data-act'),v=b.getAttribute('data-v');
+    if(a==='prev')setDay(S.day-1);
+    else if(a==='next')setDay(S.day+1);
+    else if(a==='conectar'){
+      var cur=lsGet('eurotrip-url','')||PLANILHA_URL||'';
+      var nv=window.prompt('Cole o endereço do Apps Script (termina em /exec).\nDeixe vazio para voltar ao modo anterior.',cur);
+      if(nv===null)return;nv=nv.trim();
+      if(nv===''){lsSet('eurotrip-url','');}
+      else if(okUrl(nv)){lsSet('eurotrip-url',nv);}
+      else{window.alert('Endereço inválido. Ele deve começar com https://script.google.com/macros/s/ e terminar com /exec.');return;}
+      setSync('busy');sync();
+    }
+    else if(a==='today')setDay(dayForToday());
+    else if(a==='day'){S.day=parseInt(v,10);renderAll();}
+    else if(a==='goday')setDay(parseInt(v,10));
+    else if(a==='hst'){saveField(v,getv(v,hd(parseInt(v.split(':')[1],10),v.split(':')[2],'nao'))==='sim'?'nao':'sim');}
+    else if(a==='ccchk'){saveField('ccb:'+v,getv('ccb:'+v,'')==='sim'?'':'sim');}
+    else if(a==='ccadd'){var tn=$('ccnome'),tv=$('ccval'),nm=(tn.value||'').trim();if(!nm){tn.focus();return;}var id=Date.now().toString(36);saveField('cc:'+id,nm);var vv=(tv.value||'').trim();if(vv)saveField('ccv:'+id,vv);}
+    else if(a==='ccdel'){saveField('cc:'+v,/^s\d+$/.test(v)?'-':'');saveField('ccv:'+v,'');saveField('ccb:'+v,'');}
+    else if(a==='mchk'){saveField(v,getv(v,'')?'':'1');}
+    else if(a==='madd'){var ti=$('maltxt'),tx=(ti.value||'').trim().replace(/[|]/g,'/'),gr=($('malgrp').value||'').trim().replace(/[|:]/g,'/');if(!tx){ti.focus();return;}saveField('mx:'+Date.now().toString(36),gr+'|'+tx);}
+    else if(a==='mdel'){saveField(v,/^mx:a\d+$/.test(v)?'-':'');saveField('mk:'+v.slice(3),'');}
+    else if(a==='tab'){S.tab=v;S.q='';$('q').value='';renderAll();}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='maltxt'){e.preventDefault();var b=document.querySelector('[data-act="madd"]');if(b)b.click();}if(e.key==='Enter'&&e.target&&(e.target.id==='ccnome'||e.target.id==='ccval')){e.preventDefault();var b2=document.querySelector('[data-act="ccadd"]');if(b2)b2.click();}});
+  $('q').addEventListener('input',function(e){S.q=e.target.value;renderTabs();renderPanel();});
+
+  /* ---------- ROTA VISUAL ---------- */
+  var COLORS=['#8e3f9a','#1f78c1','#1a7f8c','#c25a0a','#d1226f'];
+  var TOURS=[
+    ['Praça do Comércio','Rua Augusta','Rossio','Chiado'],
+    ['Estação São Bento','Sé do Porto','Ribeira','Palácio da Bolsa','Igreja de São Francisco','Ponte D. Luís','Gaia e cave de vinho do Porto (17/12)','Clérigos','Livraria Lello','Palácio de Cristal','Foz'],
+    ['Sagrada Família (19/12)','Hospital Sant Pau','Casa Batlló ou La Pedrera','Parc Güell','Montjuïc','Barceloneta','Montserrat (21/12)','El Born','Bairro Gótico','La Rambla e Boqueria'],
+    ['Palácio Real (24/12)','Catedral de Almudena','Plaza Mayor','Gran Vía','Parque do Retiro','Museu do Prado (27/12)','Toledo (26/12)'],
+    ['Baixa, Chiado e Alfama','Sintra: Palácio da Pena e Quinta da Regaleira (29/12)','Óbidos, Alcobaça e Nazaré de carro (30/12)','Belém (31/12)','Réveillon em Lisboa (31/12)']
+  ];
+  var ICON={
+    plane:'M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z',
+    bus:'M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78c.61-.55 1-1.34 1-2.22V6c0-3.5-3.58-4-8-4s-8 .5-8 4v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm1.5-6H6V6h12v5z',
+    train:'M12 2c-4 0-8 .5-8 4v9.5C4 17.43 5.57 19 7.5 19L6 20.5v.5h2.23l2-2H14l2 2h2v-.5L16.5 19c1.93 0 3.5-1.57 3.5-3.5V6c0-3.5-4-4-8-4zM7.5 17c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm3.5-7H6V6h5v4zm2 0V6h5v4h-5zm3.5 7c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z',
+    pin:'M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'
+  };
+  function svg(name,size){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+ICON[name]+'"/></svg>';}
+  var ROUTE=[
+    {t:'l',li:0,ic:'plane',lab:'Voo',edge:1},
+    {t:'c',hi:0},
+    {t:'l',li:1,ic:'bus',lab:'Ônibus'},
+    {t:'c',hi:1},
+    {t:'l',li:2,ic:'plane',lab:'Voo'},
+    {t:'c',hi:2},
+    {t:'l',li:6,ic:'train',lab:'Trem'},
+    {t:'c',hi:3},
+    {t:'l',li:9,ic:'bus',lab:'Ônibus'},
+    {t:'c',hi:4},
+    {t:'l',li:13,ic:'plane',lab:'Voo',edge:1}
+  ];
+  function cityName(h){return h.city.split(' · ')[0];}
+  function renderRoute(){
+    $('route').innerHTML=ROUTE.map(function(x){
+      if(x.t==='l'){
+        var l=L[x.li];
+        return '<div class="link'+(x.edge?' edge':'')+'" tabindex="0" role="group" aria-label="'+esc(l.mode+': '+l.route+', '+l.time)+'" data-tip="l:'+x.li+'"><span class="ic">'+svg(x.ic,20)+'</span><span class="lab">'+x.lab+'</span></div>';
+      }
+      var h=H[x.hi], c=COLORS[x.hi];
+      return '<div class="stop" tabindex="0" role="group" aria-label="'+esc(cityName(h)+', '+h.range)+'" data-tip="c:'+x.hi+'" style="--c:'+c+'">'+
+        '<div class="balloon">'+esc(cityName(h))+'<small>'+h.n+(h.n>1?' noites':' noite')+'</small></div>'+
+        '<div class="sdate">'+h.range.replace(' → ',' – ')+'</div>'+
+        '<div class="stem"><i></i><b></b></div>'+
+        '<div class="barwrap"><span class="bubble">'+svg('pin',28)+'</span></div></div>';
+    }).join('');
+  }
+  function fieldOf(h,k){for(var i=0;i<h.f.length;i++){if(h.f[i][0]===k)return h.f[i][1];}return null;}
+  function tipHtml(key){
+    var p=key.split(':'), i=parseInt(p[1],10);
+    if(p[0]==='c'){
+      var h=H[i], ci=getv('hotel:'+i+':Check-in',fieldOf(h,'Check-in')), co=getv('hotel:'+i+':Check-out',fieldOf(h,'Check-out')), nome=getv('hotel:'+i+':Hotel',hd(i,'Hotel','[nome do hotel]'));
+      return '<h4>'+esc(h.city)+'</h4><div class="meta">'+h.range+' · '+h.n+(h.n>1?' noites':' noite')+'</div>'+
+        '<div class="k">Hotel</div><div class="'+(nome.charAt(0)==='['?'ph':'')+'">'+esc(nome)+'</div>'+
+        (ci?'<div>Check-in: '+esc(ci)+'</div>':'')+(co?'<div>Check-out: '+esc(co)+'</div>':'')+
+        '<div class="k">Passeios</div><div>'+TOURS[i].map(esc).join(' · ')+'</div>';
+    }
+    var l=L[i], st=seatTxt(l), rows='', vv=legVal(i), com=l.bought;
+    l.f.forEach(function(x){
+      if(x[0]==='Valor')return;
+      var v=x[1],key='leg:'+i+':'+x[0]; if(v.charAt(0)==='[')v=getv(key,v);
+      if(x[0]==='Data')return;
+      rows+='<div><span class="tl">'+esc(x[0])+':</span> <span class="'+(v.charAt(0)==='['?'ph':'')+'">'+esc(v)+'</span></div>';
+    });
+    return '<h4>'+esc(l.route)+'</h4><div class="meta">'+esc(l.mode)+' · '+esc(l.sub)+'</div>'+
+      '<div class="k">Horário</div><div class="big">'+esc(l.time)+'</div>'+
+      '<div class="meta">'+esc(l.f[0][1])+'</div>'+
+      (st?'<div class="k">Lugar</div><div>'+esc(st)+'</div>':'')+
+      '<div class="k">Passagem</div><div>'+(com?'Comprada':'A anexar')+'</div>'+
+      '<div class="k">Valor</div><div class="'+(vv.charAt(0)==='['?'ph':'')+'">'+esc(vv)+'</div>'+
+      (rows?'<div class="k">Detalhes</div>'+rows:'');
+  }
+  var tip=$('tip');
+  function hideTip(){tip.style.display='none';}
+  function showTip(el){
+    tip.innerHTML=tipHtml(el.getAttribute('data-tip'));
+    tip.style.display='block';
+    var r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight;
+    var left=Math.max(8,Math.min(r.left+r.width/2-tw/2,window.innerWidth-tw-8));
+    var top=r.bottom+(el.classList.contains('link')?34:14);
+    if(top+th>window.innerHeight-8){top=Math.max(8,r.top-th-12);}
+    tip.style.left=left+'px'; tip.style.top=top+'px';
+  }
+  document.addEventListener('mouseover',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t);else hideTip();});
+  document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t)showTip(t);});
+  document.addEventListener('focusout',hideTip);
+  window.addEventListener('scroll',hideTip,{passive:true});
+  $('route').parentNode.addEventListener('scroll',hideTip,{passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hideTip();});
+
+  renderRoute();
+  renderAll();
+  setSync(Object.keys(PEND).length?'pend':'busy');
+  sync().then(function(){var k='val:hotel:3';if(F[k]==='R$ 2.030,00')saveField(k,'');});
+  setInterval(sync,30000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)sync();});
+  window.addEventListener('online',sync);
+})();
+</script>
+</body>
+</html>
