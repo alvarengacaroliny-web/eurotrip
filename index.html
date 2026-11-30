@@ -76,6 +76,9 @@ header.top h1{font-family:'Lexend',sans-serif;font-weight:700;font-size:22px;lin
 .drow .s{font-size:13px;color:var(--muted);margin-top:2px}
 .drow.h .t{color:var(--red)}
 .drow.h .x{font-weight:700}
+.drow.m{background:#f3d9a0;border-left:5px solid var(--red);padding-left:15px}
+.drow.m .x{font-weight:800}
+.drow.m .s{color:#3d2f12;font-weight:600}
 .warn{margin:0;padding:12px 20px;background:var(--warn-bg);color:var(--warn-ink);border-bottom:1px solid var(--line-soft)}
 .warn b{display:block}
 .warn span{font-size:13px}
@@ -287,27 +290,23 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
     r('16h15–17h45','Imigração + bagagens'),
     r('~17h45','Aeroporto → hotel'),
     r('~18h30','Check-in'),
-    r('','Noite leve em Lisboa','Praça do Comércio · Rua Augusta · Rossio · Chiado'),
-    r('~19h30','Jantar'),
     r('','Pernoite: Lisboa','','s')]],
    [15,12,'Ter','Lisboa → Porto',[
-    r('','Atenção: transporte mudou','O roteiro previa trem às 11h30; a passagem comprada é FlixBus às 10h00 em Lisboa Oriente (plataforma 39D). Rever horário de checkout e saída do hotel.','w'),
     r('07h30–08h30','Café'),
     r('','Checkout e saída para Lisboa Oriente','A definir · chegar à plataforma 39D 15 min antes (09h45)'),
+    r('','Hotel → Estação Lisboa Oriente','De carro: 5 min · Transporte público: 9 min · A pé: 14 min','m'),
     r('10h00','Ônibus Lisboa (Oriente) → Porto (Campanhã)','FlixBus · Rota 1000 · plataforma 39D · lugares 14C e 14D · chegada 13h15','h'),
-    r('','Estação → hotel · check-in ou guardar malas','O roteiro previa check-in ~15h30'),
-    r('','Tarde/noite no Porto','Aliados · São Bento · Sé · Ribeira · Ponte D. Luís'),
-    r('~19h30','Jantar'),
-    r('','Ajustar hospedagem do Porto para 15 a 18/12.','','w'),
+    r('13h15','Chegada em Porto'),
     r('','Pernoite: Porto','','s')]],
    [16,12,'Qua','Porto',[
     r('08h00','Café'),
-    r('09h00','Saída'),
-    r('','Manhã','Estação São Bento · Sé do Porto · Centro histórico · Ribeira'),
-    r('13h00','Almoço'),
-    r('','Tarde','Palácio da Bolsa · Igreja de São Francisco · Ribeira · Ponte D. Luís'),
-    r('~17h00','Travessia para Gaia / Jardim do Morro'),
-    r('20h00','Jantar'),
+    r('09h00','Saída do hotel'),
+    r('09h00–12h30','Livraria Lello','Reservar online o primeiro horário da manhã (espaço mais vazio) · Entrada: € 15,95 por pessoa, valor descontado na compra de um livro'),
+    r('','Torre dos Clérigos','Ao lado da Lello · passar pela fachada lateral de azulejos da Igreja do Carmo'),
+    r('12h30–15h30','Mercado do Bolhão','Petiscar ou almoçar nos restaurantes do piso superior'),
+    r('','Rua de Santa Catarina','Café Majestic e Capela das Almas (azulejos azuis e brancos)'),
+    r('15h30–18h30','Palácio da Bolsa','Visita guiada (Salão Árabe) · reservar o horário com antecedência · Igreja de São Francisco ao lado'),
+    r('','Cais de Gaia','Atravessar e visitar uma cave histórica de Vinho do Porto'),
     r('','Pernoite: Porto','','s')]],
    [17,12,'Qui','Porto + Gaia',[
     r('08h30','Café'),
@@ -320,9 +319,11 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
     r('À noite','Organizar malas'),
     r('','Pernoite: Porto','','s')]],
    [18,12,'Sex','Porto → Barcelona',[
-    r('','Atenção: voo mudou','O roteiro previa voo às 10h15; a passagem comprada (Ryanair FR4586) é às 18h25 → 21h10. O dia ganha manhã e tarde livres em Porto e a chegada em Barcelona é à noite.','w'),
-    r('','Manhã livre em Porto','Checkout e guardar malas, se preciso · horário a definir'),
-    r('','Hotel → Aeroporto Porto (OPO)','Sugestão: estar no aeroporto ~2h antes (≈16h25)'),
+    r('','Malas podem ficar no hotel após o check-out','Confirmado com o proprietário · buscar por volta das 15h00','m'),
+    r('09h30–11h00','Jardins do Palácio de Cristal','Jardins temáticos com pavões soltos e mirantes sobre o Rio Douro · entrada gratuita'),
+    r('11h00–12h30','Rua de Miguel Bombarda (Quarteirão das Artes)','Descer caminhando · galerias de arte contemporânea, lojas de design independente, livrarias alternativas e cafés modernos'),
+    r('12h30–14h00','Almoço na região','Bistrôs contemporâneos da própria Miguel Bombarda ou da Praça de Carlos Alberto'),
+    r('~15h00','Buscar as malas no hotel e seguir para o aeroporto (OPO)','Estar no aeroporto ~2h antes do voo (≈16h25)'),
     r('18h25','Voo FR4586 Ryanair · Porto (OPO) → Barcelona (BCN)','Chegada 21h10 · reserva T21HSF','h'),
     r('','Atenção: sem bagagem de porão','A reserva inclui prioridade e 2 malas de cabine por pessoa; bagagem de porão não consta.','w'),
     r('','Aeroporto → hotel · check-in','Chegada à noite'),
@@ -493,10 +494,10 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
     f:[['Data','Domingo, 13/12'],['Saída','21h35 · Belo Horizonte-Confins (CNF)'],['Trecho 1','Voo 4082 · CNF 21h35 → VCP 22h50'],['Conexão','Viracopos (VCP) · espera até 03h10'],['Trecho 2','Voo 8756 · VCP 03h10 → LIS 16h15 (14/12)'],['Chegada','14/12 · 16h15 · Lisboa (LIS)'],['Companhia','Azul'],['Valor','[a informar]']]},
    {iso:'2026-12-15',mode:'Ônibus',route:'Lisboa → Porto',sub:'FlixBus · Rota 1000 · plataforma 39D',time:'10h00 → 13h15',bought:true,
     seats:{c:'14C',j:'14D'},
-    f:[['Data','Terça, 15/12'],['Saída','10h00 · Lisboa (Oriente), plataforma 39D'],['Endereço','Av. Dom João II, 1990-233 Lisboa'],['Chegada','13h15 · Porto (TIC – Campanhã)'],['Endereço','R. de Bonjóia, 691, 4300 Porto'],['Reserva','340 978 6954'],['Bagagem','2 mochilas pequenas (7 kg) · 2 de porão (20 kg)'],['Valor','EUR 11,97 (2 passageiros)'],['Atenção','Chegar 15 min antes']]},
+    f:[['Data','Terça, 15/12'],['Saída','10h00 · Lisboa (Oriente), plataforma 39D'],['Endereço','Av. Dom João II, 1990-233 Lisboa'],['Chegada','13h15 · Porto (TIC – Campanhã)'],['Endereço','R. de Bonjóia, 691, 4300 Porto'],['Reserva','340 978 6954'],['Bagagem','2 mochilas pequenas (7 kg) · 2 de porão (20 kg)'],['Valor','R$ 77,83'],['Valor original','EUR 11,97 · 2 passageiros · convertido em reais pela cotação do voo Porto → Barcelona (aprox.)'],['Atenção','Chegar 15 min antes']]},
    {iso:'2026-12-18',mode:'Voo',route:'Porto → Barcelona',sub:'Ryanair FR4586 · OPO → BCN',time:'18h25 → 21h10',bought:true,
     seats:{c:'[não informado]',j:'[não informado]'},
-    f:[['Data','Sexta, 18/12'],['Saída','18h25 · Porto (OPO)'],['Chegada','21h10 · Barcelona El Prat (BCN)'],['Reserva','T21HSF · confirmado'],['Bagagem','Prioridade + 2 malas de cabine por pessoa · porão não consta'],['Valor','EUR 96,43 (R$ 626,97) · 2 passageiros']]},
+    f:[['Data','Sexta, 18/12'],['Saída','18h25 · Porto (OPO)'],['Chegada','21h10 · Barcelona El Prat (BCN)'],['Reserva','T21HSF · confirmado'],['Bagagem','Prioridade + 2 malas de cabine por pessoa · porão não consta'],['Valor','R$ 626,97'],['Valor original','EUR 96,43 · 2 passageiros']]},
    {off:1,iso:'2026-12-21',mode:'Trem',route:'Barcelona → Monistrol de Montserrat',sub:'Saída de Plaça Espanya',time:'~08h36 → ~09h40',bought:false,
     f:[['Data','Segunda, 21/12'],['Saída','~08h36 · Barcelona Plaça Espanya'],['Chegada','~09h40 · Monistrol de Montserrat'],['Bilhete','[a anexar]']]},
    {off:1,iso:'2026-12-21',mode:'Cremallera',route:'Monistrol → Montserrat Monestir',sub:'Trem de cremalheira',time:'~09h48 → ~10h08',bought:false,
@@ -505,7 +506,7 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
     f:[['Data','Segunda, 21/12'],['Saída','~17h15 (descida)'],['Chegada','~18h45/19h00 · Barcelona'],['Bilhete','[a anexar]']]},
    {iso:'2026-12-23',mode:'Trem',route:'Barcelona → Madrid',sub:'iryo 06022 · Sants → Atocha',time:'11h17 → 14h42',bought:true,
     seats:{c:'carruagem 4 · 12D',j:'carruagem 4 · 12C'},
-    f:[['Data','Quarta, 23/12'],['Saída','11h17 · Barcelona-Sants'],['Chegada','14h42 · Madrid-Puerta de Atocha'],['Localizador','478CZK'],['Valor','EUR 101,58 (46,29 + 55,29 · inclui pastries para 2: 9,00)'],['Atenção','Chegar 30 min antes · embarque fecha 2 min antes da partida']]},
+    f:[['Data','Quarta, 23/12'],['Saída','11h17 · Barcelona-Sants'],['Chegada','14h42 · Madrid-Puerta de Atocha'],['Localizador','478CZK'],['Valor','R$ 660,45'],['Valor original','EUR 101,58 (46,29 + 55,29 · inclui pastries para 2: 9,00) · convertido em reais pela cotação do voo Porto → Barcelona (aprox.)'],['Atenção','Chegar 30 min antes · embarque fecha 2 min antes da partida']]},
    {off:1,iso:'2026-12-26',mode:'Trem',route:'Madrid → Toledo',sub:'Saída de Atocha',time:'~08h15 → ~08h49',bought:false,
     f:[['Data','Sábado, 26/12'],['Saída','~08h15 · Madrid-Atocha'],['Chegada','~08h49 · Toledo'],['Bilhete','[a anexar]']]},
    {off:1,iso:'2026-12-26',mode:'Trem',route:'Toledo → Madrid',sub:'Retorno',time:'~18h45 → ~19h19',bought:false,
@@ -587,7 +588,7 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
 
   /* ---------- SINCRONIZAÇÃO E EDIÇÃO ---------- */
   /* Endereço do Apps Script (termina em /exec). Cole aqui UMA vez, entre as aspas, para todos os aparelhos já abrirem conectados. */
-  var PLANILHA_URL='';
+  var PLANILHA_URL='https://script.google.com/macros/s/AKfycbwo3bG9ZN92jRv01TQ2RN_vmtqQplrRiPowk5jejMA-sxDMO5Pp6enN0KUDlYdxH7eI/exec';
   var API_NETLIFY='/.netlify/functions/state';
   function lsGet(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
   function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -726,7 +727,7 @@ footer{padding:0 0 32px;font-size:13px;color:var(--muted)}
     var rows=d[4].map(function(x){
       if(x.f==='w')return '<p class="warn"><b>'+esc(x.x)+'</b>'+(x.s?'<span>'+esc(x.s)+'</span>':'')+'</p>';
       if(x.f==='s')return '<div class="stay">'+esc(x.x)+'</div>';
-      return '<div class="drow'+(x.f==='h'?' h':'')+'"><span class="t">'+esc(x.t)+'</span><div><div class="x">'+esc(x.x)+'</div>'+(x.s?'<div class="s">'+esc(x.s)+'</div>':'')+'</div></div>';
+      return '<div class="drow'+(x.f==='h'?' h':x.f==='m'?' m':'')+'"><span class="t">'+esc(x.t)+'</span><div><div class="x">'+esc(x.x)+'</div>'+(x.s?'<div class="s">'+esc(x.s)+'</div>':'')+'</div></div>';
     }).join('');
     var note=getv('note:'+S.day,'');
     return strip+rows+'<div class="note"><div class="k">Anotações do dia</div>'+edHtml('note:'+S.day,note,true,'Toque para anotar (aparece em todos os aparelhos)')+'</div>';
